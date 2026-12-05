@@ -1,0 +1,270 @@
+#+TITLE: chrispyke.com Rework — Architecture & Implementation Plan
+#+AUTHOR: Chris Pyke & Agy
+#+DATE: 2026-12-05
+#+STARTUP: content indent
+#+TODO: TODO(t) IN-PROGRESS(i) | DONE(d) SKIPPED(s)
+
+* Overview & Architectural Decisions
+
+This document defines the architecture, visual design system, progressive enhancement strategy, testing suite, CI/CD pipeline, and step-by-step implementation plan for reworking =chrispyke.com= into a **zero-JS-first blog and interactive coding experiment showcase**.
+
+** Locked-In Decisions
+| Area                    | Decision                                                                                                         |
+|-------------------------+------------------------------------------------------------------------------------------------------------------|
+| *Site Generator & Repo* | Single-framework modernized *Hugo* + *ESBuild ESM Web-Component islands* in *1 repository*                       |
+| *Zero-JS Baseline*      | 100% of navigation, blog posts, about page, experiment write-ups, and theme switching work with JS disabled      |
+| *Experiment Loader*     | Dual-mode runtime =import()= loader supporting both local =assets/experiments/*= TS modules & external JSR/CDN URLs |
+| *Experiment Activation* | Per-experiment Org frontmatter (=visible= via =IntersectionObserver= for light sketches; =click= for heavy WebGL/Three.js) |
+| *Visual Theme*          | *Spider-Verse × Cyberpunk × PCB Circuitry* — bold framing on landing & desktop margins, calm readable blog prose |
+| *Color Modes*           | Native CSS =light-dark()= following OS + zero-JS CSS =:has()= toggle (persisted to =localStorage= when JS is on) |
+| *Background System*     | Isolated in =assets/background/= — pure CSS =@keyframes= circuit pulses (no-JS) + cursor/scroll field (JS)       |
+| *Active Nav Sections*   | =Home=, =Posts= (=/posts/=), =Experiments= (=/experiments/=), =About= (=/about/=)                                |
+| *CV Strategy*           | Single =content/cv/index.org= (=#+DRAFT: true=, *unpublished* publicly) generating Light + Dark A4 PDFs via Playwright |
+| *Analytics*             | Remove client-side Google Analytics completely (strict 0-JS blog, full privacy, 100 Lighthouse)                  |
+| *CI/CD & Hosting*       | GitHub Actions validating HTML, types, links, Playwright (No-JS + JS + Axe), & Lighthouse CI before Cloudflare Pages deploy |
+
+* Target Repository Structure
+
+Keeping =PLAN.org= at the repository root ensures Hugo never renders it into =public/=.
+
+#+BEGIN_EXAMPLE
+chrispyke.com/
+├── .github/
+│   └── workflows/
+│       └── ci-deploy.yml          # Build, validate, Playwright, LHCI, & Wrangler Pages deploy
+├── assets/
+│   ├── background/                # Self-contained background animation subsystem
+│   │   ├── README.org             # Tuning guide & preset documentation
+│   │   ├── circuit-canvas.svg     # Layered PCB traces, vias, & halftone cluster SVG
+│   │   ├── background.css         # CSS no-JS @keyframes + custom-property reactive hooks
+│   │   ├── presets.ts             # Tunable speeds, radii, colours, & glitch intervals
+│   │   ├── index.ts               # Progressive bootstrap, reduced-motion & visibility guards
+│   │   └── effects/
+│   │       ├── pointer-field.ts   # Cursor-proximity trace glow & halftone parallax
+│   │       └── scroll-pulse.ts    # Scroll-driven data-packet energy along margin traces
+│   ├── css/
+│   │   ├── main.css               # Entrypoint defining @layer order
+│   │   ├── layers/
+│   │   │   ├── reset.css          # Modern minimal CSS reset
+│   │   │   ├── tokens.css         # Light/Dark palettes, typography, shadows, spacing
+│   │   │   ├── base.css           # Semantic HTML elements & long-form prose typography
+│   │   │   ├── layout.css         # 5-track responsive full-bleed / centered-prose CSS Grid
+│   │   │   ├── components.css     # Nav, footer, comic cards, caption tags, theme switch
+│   │   │   ├── syntax.css         # Hugo Chroma zero-JS syntax highlighting (Light & Dark)
+│   │   │   └── utilities.css      # Halftones, chamfers, chromatic offsets, print helpers
+│   │   └── cv.css                 # Single-column web + @page A4 Paged CSS for CV PDF export
+│   ├── experiments/               # Runtime-loaded coding experiment framework & local modules
+│   │   ├── types.ts               # Shared ExperimentModule & ExperimentContext contract
+│   │   ├── loader.ts              # <experiment-stage> Custom Element (~1.5 KB runtime loader)
+│   │   ├── registry.ts            # Maps local slugs or external JSR/CDN URLs to dynamic import()
+│   │   └── spinning-svgs/
+│   │       └── index.ts           # Adapted @ultrachrisp/spinning-svgs with theme-aware palette
+│   └── svg/
+│       ├── logo.svg               # 4x4 PCB circuit-node brand mark (theme-tokenised)
+│       └── icons/                 # Inline crisp SVG icons (replacing legacy IcoMoon font)
+├── content/
+│   ├── about.org                  # Revived "Space Cowboy Coder" page (#+DRAFT: false)
+│   ├── cv/
+│   │   └── index.org              # Single-source single-column CV (#+DRAFT: true — private!)
+│   ├── experiments/
+│   │   ├── _index.org             # Experiments Lab showcase index
+│   │   └── spinning-svgs/
+│   │       ├── index.org          # Write-up + frontmatter config (module, load mode, stack)
+│   │       └── poster.svg         # Static no-JS fallback / preview poster
+│   └── posts/
+│       ├── _index.org             # Blog archive index
+│       ├── 1st-northam/           # Migrated from content/post/ with #+ALIASES: ["/post/1st-northam/"]
+│       └── ...                    # Existing Org-mode blog bundles & single .org posts
+├── layouts/
+│   ├── _default/
+│   │   ├── baseof.html            # Shared semantic document shell (<header>, <main>, <footer>)
+│   │   ├── list.html              # Archive / section list template
+│   │   └── single.html            # Zero-JS semantic <article> blog post template
+│   ├── cv/
+│   │   └── single.html            # Clean single-column CV template with SVG page frame
+│   ├── experiments/
+│   │   ├── list.html              # Interactive lab grid with tech stack badges & posters
+│   │   └── single.html            # Full-bleed stage + centered technical write-up
+│   ├── index.html                 # Landing page: Spotlight experiment + latest posts + intro
+│   ├── 404.html                   # Spider-Verse "Wrong Dimension / Earth-404" glitch page
+│   ├── partials/                  # Modular head, nav, theme-toggle, background, post-card, footer
+│   └── shortcodes/                # Modernised img (<picture> AVIF/WebP), svg, break, dot, experiment
+├── scripts/
+│   └── build-cv-pdf.mjs           # Builds draft CV to .cache/ & exports Light + Dark PDFs to dist-cv/
+├── static/
+│   ├── fonts/                     # Self-hosted subset variable WOFF2 fonts
+│   ├── _headers                   # Hardened CSP, HSTS, caching, & preview noindex headers
+│   └── ...                        # Favicons & manifest.json
+├── tests/
+│   ├── no-js.spec.ts              # Full site E2E verification with javaScriptEnabled: false
+│   ├── js-enhanced.spec.ts        # Runtime experiments, background FX, theme sync, & Axe WCAG AA
+│   └── cv-pdf.spec.ts             # Verifies private CV PDF generation & absence from public/
+├── hugo.toml                      # Replaces config.json (cleaner menus, Chroma, markup, security)
+├── lighthouserc.json              # Strict Lighthouse CI assertions (>= 0.95–0.98, CLS = 0)
+├── playwright.config.ts           # Dual-project setup (chromium-no-js & chromium-js)
+└── PLAN.org                       # This implementation roadmap
+#+END_EXAMPLE
+
+* Design System Specification (Spider-Verse × Cyberpunk × Circuitry)
+
+** Dual Color Palette (=tokens.css=)
+Built with native CSS =color-scheme: light dark= and =light-dark()= so OS preferences apply instantaneously with zero JS, enhanced with a zero-JS CSS =:has()= radio switch in the header/footer (and optional =localStorage= sync when JS is active).
+
+| Token Role            | Light: "Comic Print / Earth-65" | Dark: "Night City / Earth-42" | Usage Notes                                                 |
+|-----------------------+---------------------------------+-------------------------------+-------------------------------------------------------------|
+| =--bg-canvas=         | =#FFFDF7= (Warm Newsprint)      | =#0A0B12= (Midnight Ink)      | Root background behind PCB circuit layer                    |
+| =--bg-surface=        | =#FFFFFF=                       | =#121524=                     | Article cards, nav bar, & panel interiors                   |
+| =--bg-elevated=       | =#F4F0E6=                       | =#1A1F35=                     | Code blocks, callouts, & metadata bars                      |
+| =--text-primary=      | =#141720= (>15:1 contrast)      | =#ECF0F8= (>14:1 contrast)    | Long-form body text — calm, crisp, zero halation            |
+| =--text-muted=        | =#4A5168=                       | =#94A0B8=                     | Timestamps, silkscreen labels, captions                     |
+| =--border-ink=        | =#11131A= (2px bold comic ink)  | =#2A3252= (base) / =#00F0FF=  | Sharp comic panel framing & chamfer strokes                 |
+| =--accent-cyan=       | =#007FA3= (text) / =#00E5FF=    | =#00F0FF= (Electric Cyan)     | Primary interactive accent, circuit data pulses, shadows    |
+| =--accent-magenta=    | =#C80050= (text) / =#FF1E7A=    | =#FF2A85= (Prowler Magenta)   | Secondary accent, hover chromatic split, active badges      |
+| =--accent-volt=       | =#FFD600= (with =#11131A= text) | =#FFE600= (with =#0A0B12= text)| Comic narrator caption boxes (=[ LAB // 01 ]=, =NEW=)       |
+| =--trace-idle=        | =#E5DFD3= (Silkscreen stone)    | =#171D33= (Subtle etched PCB) | Passive background circuit lines (never competes with text) |
+
+** Typography (Self-Hosted WOFF2, Zero Google Fonts Network Calls)
+- *Display / Headings (=--font-display=)*: =Space Grotesk= (variable WOFF2) — geometric, punchy, tech-comic personality for =h1=–=h4= and hero callouts.
+- *Long-Form Body (=--font-body=)*: =Plus Jakarta Sans= or =IBM Plex Sans= (variable WOFF2) — high x-height and open counters tuned for effortless mobile and desktop reading.
+- *Code & Silkscreen UI (=--font-mono=)*: =JetBrains Mono= (variable WOFF2) — used for =<pre><code>=, dates, reading times, and PCB silkscreen markers (=REV.26 // NODE_04=).
+
+** Signature Visual Mechanics (Pure CSS + Inline SVG)
+1. *Comic-HUD Panels*: =2px solid var(--border-ink)= + crisp hard offset shadow (=4px 4px 0 var(--shadow-hard)=) + subtle 45° chamfered corner option (=clip-path=) for hero/experiment cards.
+2. *Ben-Day Halftone Gradients*: Pure CSS =radial-gradient= dot matrices masked into card corners, hero accents, and hover states — zero image bytes.
+3. *Restrained Chromatic Aberration*: Cyan/Magenta =text-shadow= / =drop-shadow= split strictly on display headings, =404= page, and interactive =:hover= / =:focus-visible= states — *never* on article body text.
+4. *Evolved PCB Dividers*: Upgrading the existing =lines.css= circuit trace + terminal circle motif into section dividers, list markers, and nav connectors.
+5. *5-Track Responsive Breakout Grid*:
+   #+BEGIN_SRC css
+   .page-grid {
+     display: grid;
+     grid-template-columns:
+       [full-start] minmax(1rem, 1fr)
+       [wide-start] minmax(0, 10rem)
+       [content-start] min(68ch, 100% - 2rem) [content-end]
+       minmax(0, 10rem) [wide-end]
+       minmax(1rem, 1fr) [full-end];
+   }
+   #+END_SRC
+   - *Mobile*: Collapses cleanly to a single =100% - 2rem= column prioritizing legibility and touch targets.
+   - *Desktop*: Prose stays centered at =68ch=, while experiments, wide code/diagrams, TOC rails, and background circuitry expand into =wide= and =full= tracks.
+
+* Implementation Roadmap
+
+** TODO Phase 1: Repository Hygiene, Hugo Modernisation & Base Shell [0/6]
+- [ ] *1.1 Clean up legacy artifacts & Git ignore rules*
+  - Remove stray WSL Zone.Identifier files (=layouts/experiment/*.Zone.Identifier=) and =.hugo_build.lock=.
+  - Fix trailing whitespace on =*Zone.Identifier= in =.gitignore= and add =.cache/=, =dist-cv/=, =playwright-report/=, =test-results/=, and =.lighthouseci/=.
+- [ ] *1.2 Migrate =config.json= to =hugo.toml= & drop Google Analytics*
+  - Configure =hugo.toml= with clean taxonomies, menus (=Home=, =Posts=, =Experiments=, =About=), RSS, =enableRobotsTXT = true=, and =params.showCV = false=.
+  - Configure =markup.highlight= with Chroma CSS classes (=noClasses = false=) so code blocks adapt seamlessly to Light and Dark themes without inline styles or client JS.
+  - Remove =googleAnalytics= from config and =layouts/partials/head.html=.
+- [ ] *1.3 Consolidate content paths & preserve URL backwards compatibility*
+  - Move =content/post/1st-northam/= into =content/posts/1st-northam/= and add =#+ALIASES: ["/post/1st-northam/"]= so existing links redirect cleanly.
+  - Update internal =/post/almighty-prototype/= references in existing Org posts to =/posts/almighty-prototype/= (plus add alias on =almighty-prototype=).
+  - Add =content/posts/_index.org= and =content/experiments/_index.org= section headers.
+  - Revive and update =content/about.org= (=#+DRAFT: false=).
+- [ ] *1.4 Self-host fonts & replace IcoMoon font with inline SVGs*
+  - Add subsetted variable =.woff2= files (=Space Grotesk=, =IBM Plex Sans= / =Plus Jakarta Sans=, =JetBrains Mono=) under =static/fonts/= with =font-display: swap=.
+  - Replace =static/fonts/icomoon.*= and =assets/css/iconmoon.css= with crisp inline SVG partials (GitHub, Email, RSS, External Link, Sun/Moon/Auto, Play/Fullscreen).
+- [ ] *1.5 Refactor templates around semantic =layouts/_default/baseof.html=*
+  - Introduce =baseof.html= with skip-to-content link (=<a class="skip-link" href="#main-content">=), semantic =<header>=, =<nav aria-label="Primary">=, =<main id="main-content">=, and =<footer>=.
+  - Ensure navigation uses =site.Menus.main= and conditionally renders =/cv/= only if =site.GetPage "/cv"= is published.
+- [ ] *1.6 Upgrade Org-compatible Hugo shortcodes*
+  - Modernise =layouts/shortcodes/img.html= to emit =<picture>= with Hugo-generated =.webp= sources, explicit =width= and =height= attributes (guaranteeing =CLS = 0=), =loading="lazy"=, and =decoding="async"=.
+  - Keep =svg.html=, =break.html=, and =dot.html= 100% compatible with all existing =.org= posts, and add =experiment.html= shortcode for embedding interactive demos inside blog posts if desired.
+
+** TODO Phase 2: Spider-Verse × Cyberpunk CSS Architecture & Theme Engine [0/5]
+- [ ] *2.1 Establish native CSS =@layer= pipeline*
+  - Structure =assets/css/main.css= with explicit cascade layers: =@layer reset, tokens, base, layout, components, syntax, background, utilities;=.
+  - Simplify PostCSS config (keep =autoprefixer= / =cssnano= or Hugo minify; drop legacy =postcss-mixins= and =62.5%= root font-size hack in favour of standard =1rem = 16px= fluid =clamp()= typography).
+- [ ] *2.2 Implement Light/Dark tokens & zero-JS theme switcher*
+  - Define =tokens.css= using =light-dark()= for "Comic Print / Earth-65" (light) and "Night City / Earth-42" (dark).
+  - Build a compact semantic =<fieldset class="theme-switch">= (=Auto= / =Light= / =Dark=) in the chrome driven purely by CSS =:root:has(#theme-light:checked)= / =:root:has(#theme-dark:checked)= when JS is disabled.
+  - Add a tiny (~350-byte) progressive script that persists manual theme selection in =localStorage= across page loads when JS is enabled.
+- [ ] *2.3 Build responsive 5-track breakout layout & calm blog typography*
+  - Implement =.page-grid= so mobile viewports render distraction-free =100% - 2rem= prose while desktop viewports center =68ch= prose with generous full-bleed visual margins.
+  - Style Org-mode generated HTML elements (headings with PCB anchor links, tables, blockquotes as comic narrative callouts, Chroma code blocks with HUD header bar, responsive floated/centered figures).
+- [ ] *2.4 Create Spider-Verse & Circuitry UI components*
+  - Style header navigation & footer with tokenised =logo.svg=, evolved PCB trace connectors, comic ink borders, and subtle chromatic hover states.
+  - Create comic narrator caption badges (e.g. =PUBLISHED=, =UPDATED=, =EXPERIMENT // 01=), Ben-Day halftone corner masks, and chamfered showcase cards.
+- [ ] *2.5 Design Landing Page (=layouts/index.html=) & Earth-404 Page (=layouts/404.html=)*
+  - *Landing Page*: Full-bleed desktop showcase pairing the interactive Spotlight Experiment stage (with zero-JS SVG fallback) alongside Recent Blog Posts, featured Experiment cards, and a punchy intro callout.
+  - *404 Page*: Playful Spider-Verse "Glitched Into Earth-404" panel with pure-CSS chromatic aberration keyframes and quick links back to =Home=, =Posts=, and =Experiments=.
+
+** TODO Phase 3: Modular Background Animation Subsystem (=assets/background/=) [0/4]
+- [ ] *3.1 Author multi-layer =circuit-canvas.svg= & =presets.ts=*
+  - Design a crisp, tileable/full-bleed SVG combining 45°/90° PCB traces, terminal vias, and corner Ben-Day halftone clusters, with dedicated =<path class="signal-trace" pathLength="100">= elements for signal animations.
+  - Centralise all tunable constants (pulse speed, glow radius, pointer damping, scroll-charge multiplier, Spider-Verse micro-glitch cadence) in =assets/background/presets.ts=.
+- [ ] *3.2 Implement pure-CSS no-JS animations (=background.css=)*
+  - Animate subtle neon data packets along =.signal-trace= paths via =stroke-dashoffset= and =opacity= (GPU-composited) when =@media (prefers-reduced-motion: no-preference)=.
+  - Automatically freeze animations when =prefers-reduced-motion: reduce= is active.
+- [ ] *3.3 Implement progressive JS user-responsive effects (=assets/background/effects/*=)*
+  - =pointer-field.ts=: Smoothly tracks pointer coordinates via =requestAnimationFrame= to illuminate nearby PCB nodes/traces and apply subtle depth parallax on desktop.
+  - =scroll-pulse.ts=: Sends a subtle charge along the desktop margin circuit rails proportional to scroll velocity/progress while reading a post or browsing the homepage.
+- [ ] *3.4 Add lifecycle guards & write =assets/background/README.org=*
+  - Pause the =requestAnimationFrame= loop automatically when =document.hidden= is true, on coarse/low-power touch devices where pointer hover doesn't apply, or when an experiment dispatches =experiment:active= / enters fullscreen.
+  - Document how to add, toggle, and tune background effects in =assets/background/README.org=.
+
+** TODO Phase 4: Runtime Coding Experiments Architecture [0/5]
+- [ ] *4.1 Define shared =ExperimentModule= TypeScript contract*
+  - Create =assets/experiments/types.ts= defining =mount(container, context) => cleanupFn= where =context= provides current =theme= (=light= | =dark=), =reducedMotion=, and an =onThemeChange= subscriber.
+- [ ] *4.2 Build =<experiment-stage>= Custom Element & dual-mode runtime loader*
+  - Create =assets/experiments/loader.ts= compiled via Hugo =js.Build= (=format: "esm"=, =Splitting: true=):
+    - Supports *local bundled modules* (=data-module="spinning-svgs"= -> code-split local chunk) AND *external runtime ESM URLs* (=data-module-url="https://esm.sh/jsr/@ultrachrisp/..."=).
+    - Supports =data-load="visible"= (=IntersectionObserver=) and =data-load="click"= (renders poster + comic ="LAUNCH EXPERIMENT"= button so heavy Three.js/WebGL demos never block initial page load).
+    - Includes built-in HUD controls: =Pause/Resume=, =Reset=, and =Fullscreen= toggle, plus clean =ResizeObserver= & =disconnectedCallback= teardown.
+- [ ] *4.3 Build progressive no-JS fallback UI for experiment stages*
+  - Inside =<experiment-stage>=, server-render a semantic =<figure>= with a crisp static SVG/WebP poster, caption, and a =@media (scripting: none)= comic notice badge explaining that the interactive canvas requires JavaScript while keeping the full technical write-up 100% readable.
+- [ ] *4.4 Port & upgrade =spinning-svgs= as Experiment #01*
+  - Migrate =content/experiments/spinningSVGs.org= to page bundle =content/experiments/spinning-svgs/index.org= (with =#+ALIASES: ["/experiments/spinningsvgs/"]=).
+  - Wrap =@ultrachrisp/spinning-svgs= in =assets/experiments/spinning-svgs/index.ts= using the new =mount()= contract and feeding it theme-aware Spider-Verse/Cyberpunk colour palettes (switching dynamically when the user toggles Light/Dark mode!).
+- [ ] *4.5 Build =/experiments/= showcase & =experiment= single layout + starter template*
+  - Build =layouts/experiments/list.html= (grid of lab cards with stack tags, load-mode indicator, and poster previews) and =layouts/experiments/single.html= (wide/full-bleed interactive stage above a centered =68ch= Org-mode technical postmortem).
+  - Add an =archetypes/experiments/index.org= template so spinning up new Three.js/Canvas experiments in Emacs takes seconds.
+
+** TODO Phase 5: Single-Column Org-Mode CV & Styled PDF Pipeline (Private) [0/4]
+- [ ] *5.1 Consolidate CV into single-source =content/cv/index.org= (=#+DRAFT: true=)*
+  - Merge content from =content/cv.html=, =content/cv-old.org=, and the technical skills summary in =content/posts/layout.org= into clean, semantic Org-mode headings and lists in =content/cv/index.org=.
+  - Keep =#+DRAFT: true= (and remove legacy =content/cv.html= / =content/cv-old.org= + =layouts/cv-old/= once migrated) so production builds never publish =/cv/= until explicitly flipped.
+- [ ] *5.2 Build single-column =layouts/cv/single.html= & =assets/css/cv.css=*
+  - Design a sharp, recruiter-friendly single-column layout sharing the site's self-hosted fonts, comic-caption section headers, evolved =dot= separators, and =break-inside: avoid= role cards.
+  - Configure =@page { size: A4; margin: 0; }= with a fixed full-page SVG PCB trace + subtle corner halftone border frame that renders cleanly across multi-page A4 exports.
+- [ ] *5.3 Create Playwright dual-PDF exporter (=scripts/build-cv-pdf.mjs=)*
+  - Script runs =hugo --buildDrafts --destination .cache/cv-site=, serves it locally on an ephemeral port, and uses headless Chromium via Playwright to export:
+    1. =dist-cv/chris-pyke-cv.pdf= — *Comic-Light* edition (warm archival white, crisp dark ink, cyan/magenta accents, subtle silkscreen circuit border; printer & ATS friendly).
+    2. =dist-cv/chris-pyke-cv-dark.pdf= — *Neon-Dark* edition (Night City dark background, glowing cyan/magenta HUD headers; tailored for screen viewing).
+  - Verify selectable vector text, working clickable hyperlinks, and zero clipped lines across page breaks.
+- [ ] *5.4 Wire one-switch "Ready to Job Hunt" publish toggle*
+  - Document and wire the publish workflow: setting =#+DRAFT: false= in =content/cv/index.org= automatically activates =/cv/= in the top navigation, renders the single-column web CV, and includes Light/Dark PDF download buttons.
+
+** TODO Phase 6: Validation, Playwright Testing, Lighthouse & CI/CD [0/5]
+- [ ] *6.1 Add static validation scripts (=package.json=)*
+  - =check:types=: =tsc --noEmit= across =assets/background/= and =assets/experiments/=.
+  - =check:html=: =html-validate "public/**/*.html"= enforcing valid semantic HTML5, heading order, and image =alt= attributes.
+  - =check:links=: =lychee= (or Playwright link spider) verifying zero broken internal links, assets, or legacy redirects.
+- [ ] *6.2 Build dual-mode Playwright E2E + Accessibility test suite (=tests/*=)*
+  - *Project 1 (=no-js=, =javaScriptEnabled: false=)*: Asserts =Home=, =/posts/=, Org blog articles, =/experiments/=, =/about/=, =404=, CSS =:has()= theme toggle, and static experiment posters all render with zero errors and zero layout shift.
+  - *Project 2 (=js-enhanced=, =javaScriptEnabled: true=)*: Asserts =<experiment-stage>= runtime =import()= mounts =spinning-svgs=, theme toggle persists in =localStorage=, background =rAF= respects =prefers-reduced-motion=, and =@axe-core/playwright= passes *zero WCAG 2.1 AA violations* in both Light and Dark modes.
+  - *Project 3 (=cv-privacy=)*: Asserts =npm run build:cv= generates valid Light & Dark PDFs in =dist-cv/= while =npm run build= emits *nothing* under =public/cv/=.
+- [ ] *6.3 Configure Lighthouse CI (=lighthouserc.json=) & =static/_headers=*
+  - Configure =@lhci/cli= against =/=, =/posts/=, a media-rich post (=/posts/sweet-love-gateway/=), =/experiments/=, and =/experiments/spinning-svgs/=.
+  - Enforce budgets: =Performance >= 0.95=, =Accessibility >= 0.98=, =Best Practices >= 0.95=, =SEO >= 0.95=, =CLS == 0=.
+  - Harden =static/_headers= with Content-Security-Policy (allowing =self= + optional =https://esm.sh= / JSR runtime imports on =/experiments/*=), =Strict-Transport-Security=, =X-Content-Type-Options: nosniff=, immutable cache headers for fingerprinted =/js/*=, =/css/*=, =/fonts/*=, and =X-Robots-Tag: noindex= on =*.pages.dev=.
+- [ ] *6.4 Create GitHub Actions CI/CD workflow (=.github/workflows/ci-deploy.yml=)*
+  - Trigger on Pull Requests and pushes to =main= / =develop=.
+  - Pipeline stages:
+    1. Install Node + Hugo Extended (pinned version) + Playwright Chromium.
+    2. =npm run build= (production static site) & =npm run build:cv= (uploads private CV PDFs as a workflow artifact, separate from =public/=).
+    3. =npm run check:types=, =npm run check:html=, =npm run check:links=.
+    4. =npm run test:e2e= (No-JS + JS + Axe + CV privacy assertion).
+    5. =npm run check:lighthouse=.
+    6. Deploy =public/= to Cloudflare Pages via =cloudflare/wrangler-action= (*Preview* deployment on PRs/branches; *Production* deployment only on =main= after all checks pass).
+- [ ] *6.5 Update =README.org= with developer & authoring workflows*
+  - Document local commands (=npm start=, =npm run build=, =npm run build:cv=, =npm test=), how to write new Org posts & runtime experiments, how to tune background presets, and required GitHub Secrets (=CLOUDFLARE_API_TOKEN=, =CLOUDFLARE_ACCOUNT_ID=) to switch Cloudflare Pages from un-gated auto-builds to CI-gated deploys.
+
+* Verification Checklist Before Merge to =main=
+- [ ] Every non-experiment page ships *0 bytes of required JavaScript* and renders identically with browser scripting disabled.
+- [ ] =/post/1st-northam/= and =/experiments/spinningsvgs/= cleanly redirect to their canonical paths.
+- [ ] =/cv/= and CV PDFs do *not* exist in =public/=, while =npm run build:cv= cleanly outputs both Light and Dark single-column A4 PDFs.
+- [ ] =@axe-core/playwright= reports 0 accessibility violations in both Light ("Comic Print") and Dark ("Night City") modes.
+- [ ] Lighthouse CI scores >= 95 across all audited routes on both mobile and desktop presets.
