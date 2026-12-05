@@ -173,21 +173,21 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
   - Modernise =layouts/shortcodes/img.html= to emit =<picture>= with Hugo-generated =.webp= sources, explicit =width= and =height= attributes (guaranteeing =CLS = 0=), =loading="lazy"=, and =decoding="async"=.
   - Keep =svg.html=, =break.html=, and =dot.html= 100% compatible with all existing =.org= posts, and add =experiment.html= shortcode for embedding interactive demos inside blog posts if desired.
 
-** TODO Phase 2: Spider-Verse × Cyberpunk CSS Architecture & Theme Engine [0/5]
-- [ ] *2.1 Establish native CSS =@layer= pipeline*
+** DONE Phase 2: Spider-Verse × Cyberpunk CSS Architecture & Theme Engine [5/5]
+- [X] *2.1 Establish native CSS =@layer= pipeline*
   - Structure =assets/css/main.css= with explicit cascade layers: =@layer reset, tokens, base, layout, components, syntax, background, utilities;=.
   - Simplify PostCSS config (keep =autoprefixer= / =cssnano= or Hugo minify; drop legacy =postcss-mixins= and =62.5%= root font-size hack in favour of standard =1rem = 16px= fluid =clamp()= typography).
-- [ ] *2.2 Implement Light/Dark tokens & zero-JS theme switcher*
+- [X] *2.2 Implement Light/Dark tokens & zero-JS theme switcher*
   - Define =tokens.css= using =light-dark()= for "Comic Print / Earth-65" (light) and "Night City / Earth-42" (dark).
   - Build a compact semantic =<fieldset class="theme-switch">= (=Auto= / =Light= / =Dark=) in the chrome driven purely by CSS =:root:has(#theme-light:checked)= / =:root:has(#theme-dark:checked)= when JS is disabled.
   - Add a tiny (~350-byte) progressive script that persists manual theme selection in =localStorage= across page loads when JS is enabled.
-- [ ] *2.3 Build responsive 5-track breakout layout & calm blog typography*
+- [X] *2.3 Build responsive 5-track breakout layout & calm blog typography*
   - Implement =.page-grid= so mobile viewports render distraction-free =100% - 2rem= prose while desktop viewports center =68ch= prose with generous full-bleed visual margins.
   - Style Org-mode generated HTML elements (headings with PCB anchor links, tables, blockquotes as comic narrative callouts, Chroma code blocks with HUD header bar, responsive floated/centered figures).
-- [ ] *2.4 Create Spider-Verse & Circuitry UI components*
+- [X] *2.4 Create Spider-Verse & Circuitry UI components*
   - Style header navigation & footer with tokenised =logo.svg=, evolved PCB trace connectors, comic ink borders, and subtle chromatic hover states.
   - Create comic narrator caption badges (e.g. =PUBLISHED=, =UPDATED=, =EXPERIMENT // 01=), Ben-Day halftone corner masks, and chamfered showcase cards.
-- [ ] *2.5 Design Landing Page (=layouts/index.html=) & Earth-404 Page (=layouts/404.html=)*
+- [X] *2.5 Design Landing Page (=layouts/index.html=) & Earth-404 Page (=layouts/404.html=)*
   - *Landing Page*: Full-bleed desktop showcase pairing the interactive Spotlight Experiment stage (with zero-JS SVG fallback) alongside Recent Blog Posts, featured Experiment cards, and a punchy intro callout.
   - *404 Page*: Playful Spider-Verse "Glitched Into Earth-404" panel with pure-CSS chromatic aberration keyframes and quick links back to =Home=, =Posts=, and =Experiments=.
 

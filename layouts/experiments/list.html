@@ -1,16 +1,19 @@
 {{ define "main" }}
 <section class="experiments-list page-grid">
-  <header class="archive__header">
-    <h1>{{ .Title }}</h1>
+  <header class="archive__header span-wide">
+    <div>
+      <span class="caption-tag caption-tag--cyan">INTERACTIVE LAB</span>
+    </div>
+    <h1 class="chromatic-title">{{ .Title }}</h1>
     {{- with .Content -}}
     <div class="archive__intro">{{ . }}</div>
     {{- end -}}
   </header>
 
-  <div class="experiments-grid">
+  <div class="experiments-grid span-wide">
     {{- range .Pages -}}
-    <article class="experiment-card card">
-      <header>
+    <article class="experiment-card card card--interactive halftone-corner">
+      <header class="post-card__header">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         {{- if not .Date.IsZero -}}
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
@@ -21,7 +24,7 @@
       {{- else -}}
       <div class="experiment-card__summary">{{ .Summary }}</div>
       {{- end -}}
-      <a class="read-more" href="{{ .RelPermalink }}">Open experiment &rarr;</a>
+      <a class="btn" href="{{ .RelPermalink }}">Launch &rarr;</a>
     </article>
     {{- end -}}
   </div>

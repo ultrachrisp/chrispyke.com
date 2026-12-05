@@ -1,7 +1,10 @@
 {{ define "main" }}
 <section class="archive page-grid">
   <header class="archive__header">
-    <h1>{{ .Title }}</h1>
+    <div>
+      <span class="caption-tag">ARCHIVE // {{ .Section | upper }}</span>
+    </div>
+    <h1 class="chromatic-title">{{ .Title }}</h1>
     {{- with .Content -}}
     <div class="archive__intro">{{ . }}</div>
     {{- end -}}
@@ -9,7 +12,7 @@
 
   <div class="posts-summary">
     {{- range .Pages -}}
-    <article class="post-card card">
+    <article class="post-card card card--interactive halftone-corner">
       <header class="post-card__header">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         {{- if not .Date.IsZero -}}
@@ -19,9 +22,7 @@
       {{- with .Summary -}}
       <div class="post-card__summary">{{ . }}</div>
       {{- end -}}
-      {{- if .Truncated -}}
-      <a href="{{ .RelPermalink }}" class="read-more">Read more &rarr;</a>
-      {{- end -}}
+      <a href="{{ .RelPermalink }}" class="read-more">Read post &rarr;</a>
     </article>
     {{- end -}}
   </div>

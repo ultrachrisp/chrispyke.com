@@ -1,26 +1,47 @@
 {{ define "main" }}
 {{- $logo := resources.Get "svg/front.svg" -}}
-<section class="home-hero page-grid">
-  <div class="hero-stage card">
-    <figure class="experiment-preview" id="canvas">
-      {{- with $logo -}}
-      <img class="backupImage" src="{{ .RelPermalink }}" width="400" height="400" alt="Space Cowboy Coding geometric circuit mark" decoding="async">
-      {{- end -}}
-    </figure>
-    <div class="hero-stage__actions">
-      <a class="playMore" href="{{ "experiments/spinningsvgs/" | relURL }}">Play on a bigger canvas</a>
-      <a class="section-link" href="{{ "experiments/" | relURL }}">Explore all experiments &rarr;</a>
+<section class="page-grid">
+  <div class="home-hero span-wide">
+    <div class="hero-stage card halftone-corner">
+      <div class="hero-stage__header">
+        <span class="caption-tag caption-tag--cyan">LAB // 01</span>
+        <span class="caption-tag">SPINNING SVGS</span>
+      </div>
+      <figure class="experiment-preview" id="canvas">
+        {{- with $logo -}}
+        <img class="backupImage" src="{{ .RelPermalink }}" width="360" height="360" alt="Space Cowboy Coding geometric circuit mark" decoding="async">
+        {{- end -}}
+      </figure>
+      <div class="hero-stage__actions">
+        <a class="playMore" href="{{ "experiments/spinningsvgs/" | relURL }}">Play on a bigger canvas &rarr;</a>
+        <a class="section-link" href="{{ "experiments/" | relURL }}">All experiments &rarr;</a>
+      </div>
+    </div>
+
+    <div class="hero-intro card halftone-corner">
+      <div>
+        <span class="caption-tag">SPACE COWBOY CODING</span>
+      </div>
+      <h1 class="hero-intro__title chromatic-title">Code, Craft &amp; Interactive Experiments</h1>
+      <p class="hero-intro__lead">
+        Hi, I'm Chris Pyke — creative technologist and front-end engineer. This is my workbench for long-form engineering notes, hardware adventures, and playful browser experiments.
+      </p>
+      <div class="hero-intro__actions">
+        <a class="btn" href="{{ "experiments/" | relURL }}">Enter the Lab &rarr;</a>
+        <a class="btn btn--ghost" href="{{ "posts/" | relURL }}">Read the Blog</a>
+        <a class="btn btn--ghost" href="{{ "about/" | relURL }}">About Me</a>
+      </div>
     </div>
   </div>
 
-  <div class="recent-posts">
+  <div class="recent-posts span-wide">
     <header class="section-header">
-      <h1>Recent Posts</h1>
-      <a href="{{ "posts/" | relURL }}">All posts &rarr;</a>
+      <h2>Recent Posts</h2>
+      <a href="{{ "posts/" | relURL }}">View archive &rarr;</a>
     </header>
     <ul class="post-list">
-      {{- range first 10 (where site.RegularPages "Section" "posts") -}}
-      <li class="post-list__item card">
+      {{- range first 8 (where site.RegularPages "Section" "posts") -}}
+      <li class="post-list__item card card--interactive">
         <a class="post-list__link" href="{{ .RelPermalink }}">{{ .Title }}</a>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
       </li>

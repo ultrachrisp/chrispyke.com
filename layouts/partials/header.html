@@ -7,30 +7,34 @@
       <span class="site-brand__name">{{ site.Title }}</span>
     </a>
 
-    <nav class="site-nav" aria-label="Primary">
-      <ul class="site-nav__list">
-        {{- $currentPage := . -}}
-        {{- range site.Menus.main -}}
-          {{- $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) -}}
-          <li class="site-nav__item">
-            <a class="site-nav__link{{ if $isActive }} is-active{{ end }}"
-               href="{{ .URL }}"
-               {{- if $isActive }} aria-current="page"{{ end -}}>
-              {{ .Name }}
-            </a>
-          </li>
-        {{- end -}}
-        {{- with site.GetPage "/cv" -}}
-          {{- $isCV := eq $currentPage.RelPermalink .RelPermalink -}}
-          <li class="site-nav__item">
-            <a class="site-nav__link{{ if $isCV }} is-active{{ end }}"
-               href="{{ .RelPermalink }}"
-               {{- if $isCV }} aria-current="page"{{ end -}}>
-              CV
-            </a>
-          </li>
-        {{- end -}}
-      </ul>
-    </nav>
+    <div class="site-header__controls">
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          {{- $currentPage := . -}}
+          {{- range site.Menus.main -}}
+            {{- $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) -}}
+            <li class="site-nav__item">
+              <a class="site-nav__link{{ if $isActive }} is-active{{ end }}"
+                 href="{{ .URL }}"
+                 {{- if $isActive }} aria-current="page"{{ end -}}>
+                {{ .Name }}
+              </a>
+            </li>
+          {{- end -}}
+          {{- with site.GetPage "/cv" -}}
+            {{- $isCV := eq $currentPage.RelPermalink .RelPermalink -}}
+            <li class="site-nav__item">
+              <a class="site-nav__link{{ if $isCV }} is-active{{ end }}"
+                 href="{{ .RelPermalink }}"
+                 {{- if $isCV }} aria-current="page"{{ end -}}>
+                CV
+              </a>
+            </li>
+          {{- end -}}
+        </ul>
+      </nav>
+
+      {{ partial "theme-toggle.html" . }}
+    </div>
   </div>
 </header>
