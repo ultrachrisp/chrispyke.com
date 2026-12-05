@@ -1,0 +1,73 @@
+<svg class="site-bg__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="bg-ben-day" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="var(--halftone-dot)"/>
+    </pattern>
+    <radialGradient id="bg-corner-mask-tl" cx="0%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-corner-mask-br" cx="100%" cy="100%" r="55%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="mask-tl"><rect width="1440" height="900" fill="url(#bg-corner-mask-tl)"/></mask>
+    <mask id="mask-br"><rect width="1440" height="900" fill="url(#bg-corner-mask-br)"/></mask>
+  </defs>
+
+  <!-- Layer 1: Subtle Spider-Verse Ben-Day Halftone Corner Clouds -->
+  <g class="bg-layer-halftone">
+    <rect width="620" height="440" fill="url(#bg-ben-day)" mask="url(#mask-tl)"/>
+    <rect x="820" y="460" width="620" height="440" fill="url(#bg-ben-day)" mask="url(#mask-br)"/>
+  </g>
+
+  <!-- Layer 2: Passive PCB Circuit Traces (concentrated in outer desktop margins) -->
+  <g class="bg-layer-traces" fill="none" stroke="var(--trace-idle)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left margin bus -->
+    <path d="M 48 0 V 140 L 112 204 V 420 L 64 468 V 740 L 128 804 V 900"/>
+    <path d="M 96 0 V 96 L 160 160 V 310 L 210 360 H 270"/>
+    <path d="M 0 260 H 72 L 136 324 V 580 L 188 632 H 264"/>
+    <path d="M 0 680 H 92 L 152 740 V 900"/>
+    <path d="M 160 160 H 244 L 284 120 V 0"/>
+    <path d="M 136 520 H 212 L 248 484"/>
+
+    <!-- Right margin bus -->
+    <path d="M 1392 0 V 176 L 1328 240 V 490 L 1376 538 V 772 L 1312 836 V 900"/>
+    <path d="M 1344 0 V 112 L 1280 176 V 344 L 1220 404 H 1168"/>
+    <path d="M 1440 310 H 1362 L 1296 376 V 620 L 1240 676 H 1160"/>
+    <path d="M 1440 720 H 1348 L 1288 780 V 900"/>
+    <path d="M 1280 176 H 1196 L 1156 136 V 0"/>
+    <path d="M 1296 540 H 1220 L 1184 576"/>
+
+    <!-- Faint top & bottom tie-lines -->
+    <path d="M 284 72 H 540 L 584 28 H 856 L 900 72 H 1156" opacity="0.55"/>
+    <path d="M 224 852 H 496 L 540 808 H 900 L 944 852 H 1216" opacity="0.55"/>
+  </g>
+
+  <!-- Layer 3: Animated Signal Data-Packet Paths (pure CSS pathLength=100) -->
+  <g class="bg-layer-signals" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <path class="signal-trace signal-trace--cyan" pathLength="100" d="M 48 0 V 140 L 112 204 V 420 L 64 468 V 740 L 128 804 V 900"/>
+    <path class="signal-trace signal-trace--magenta" pathLength="100" d="M 0 260 H 72 L 136 324 V 580 L 188 632 H 264"/>
+    <path class="signal-trace signal-trace--cyan" pathLength="100" d="M 1392 0 V 176 L 1328 240 V 490 L 1376 538 V 772 L 1312 836 V 900"/>
+    <path class="signal-trace signal-trace--magenta" pathLength="100" d="M 1440 310 H 1362 L 1296 376 V 620 L 1240 676 H 1160"/>
+    <path class="signal-trace signal-trace--volt" pathLength="100" d="M 284 72 H 540 L 584 28 H 856 L 900 72 H 1156"/>
+    <path class="signal-trace signal-trace--cyan" pathLength="100" d="M 224 852 H 496 L 540 808 H 900 L 944 852 H 1216"/>
+  </g>
+
+  <!-- Layer 4: PCB Terminal Vias & Solder Nodes -->
+  <g class="bg-layer-nodes" fill="var(--bg-canvas)" stroke="var(--trace-idle)" stroke-width="2">
+    <circle class="bg-via bg-via--pulse" cx="270" cy="360" r="5"/>
+    <circle class="bg-via" cx="264" cy="632" r="5"/>
+    <circle class="bg-via bg-via--pulse" cx="248" cy="484" r="4.5"/>
+    <circle class="bg-via" cx="112" cy="204" r="4.5"/>
+    <circle class="bg-via" cx="64" cy="468" r="4.5"/>
+    <circle class="bg-via" cx="160" cy="160" r="5"/>
+
+    <circle class="bg-via bg-via--pulse" cx="1168" cy="404" r="5"/>
+    <circle class="bg-via" cx="1160" cy="676" r="5"/>
+    <circle class="bg-via bg-via--pulse" cx="1184" cy="576" r="4.5"/>
+    <circle class="bg-via" cx="1328" cy="240" r="4.5"/>
+    <circle class="bg-via" cx="1376" cy="538" r="4.5"/>
+    <circle class="bg-via" cx="1280" cy="176" r="5"/>
+  </g>
+</svg>

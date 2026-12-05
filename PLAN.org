@@ -191,17 +191,17 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
   - *Landing Page*: Full-bleed desktop showcase pairing the interactive Spotlight Experiment stage (with zero-JS SVG fallback) alongside Recent Blog Posts, featured Experiment cards, and a punchy intro callout.
   - *404 Page*: Playful Spider-Verse "Glitched Into Earth-404" panel with pure-CSS chromatic aberration keyframes and quick links back to =Home=, =Posts=, and =Experiments=.
 
-** TODO Phase 3: Modular Background Animation Subsystem (=assets/background/=) [0/4]
-- [ ] *3.1 Author multi-layer =circuit-canvas.svg= & =presets.ts=*
+** DONE Phase 3: Modular Background Animation Subsystem (=assets/background/=) [4/4]
+- [X] *3.1 Author multi-layer =circuit-canvas.svg= & =presets.ts=*
   - Design a crisp, tileable/full-bleed SVG combining 45°/90° PCB traces, terminal vias, and corner Ben-Day halftone clusters, with dedicated =<path class="signal-trace" pathLength="100">= elements for signal animations.
   - Centralise all tunable constants (pulse speed, glow radius, pointer damping, scroll-charge multiplier, Spider-Verse micro-glitch cadence) in =assets/background/presets.ts=.
-- [ ] *3.2 Implement pure-CSS no-JS animations (=background.css=)*
+- [X] *3.2 Implement pure-CSS no-JS animations (=background.css=)*
   - Animate subtle neon data packets along =.signal-trace= paths via =stroke-dashoffset= and =opacity= (GPU-composited) when =@media (prefers-reduced-motion: no-preference)=.
   - Automatically freeze animations when =prefers-reduced-motion: reduce= is active.
-- [ ] *3.3 Implement progressive JS user-responsive effects (=assets/background/effects/*=)*
+- [X] *3.3 Implement progressive JS user-responsive effects (=assets/background/effects/*=)*
   - =pointer-field.ts=: Smoothly tracks pointer coordinates via =requestAnimationFrame= to illuminate nearby PCB nodes/traces and apply subtle depth parallax on desktop.
   - =scroll-pulse.ts=: Sends a subtle charge along the desktop margin circuit rails proportional to scroll velocity/progress while reading a post or browsing the homepage.
-- [ ] *3.4 Add lifecycle guards & write =assets/background/README.org=*
+- [X] *3.4 Add lifecycle guards & write =assets/background/README.org=*
   - Pause the =requestAnimationFrame= loop automatically when =document.hidden= is true, on coarse/low-power touch devices where pointer hover doesn't apply, or when an experiment dispatches =experiment:active= / enters fullscreen.
   - Document how to add, toggle, and tune background effects in =assets/background/README.org=.
 
