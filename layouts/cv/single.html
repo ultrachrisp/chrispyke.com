@@ -1,6 +1,62 @@
+{{ define "head-extra" }}
+{{- with resources.Get "css/cv.css" -}}
+  {{- if hugo.IsProduction -}}
+    {{- $cvCss := . | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $cvCss.RelPermalink }}" integrity="{{ $cvCss.Data.Integrity }}">
+  {{- else -}}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end -}}
+{{- end -}}
+{{ end }}
+
 {{ define "main" }}
+<div class="cv-page-frame" aria-hidden="true">
+  {{- with resources.Get "svg/cv-frame.svg" -}}
+    {{ .Content | safeHTML }}
+  {{- end -}}
+</div>
+
 <article class="cv page-grid">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  <div class="cv-sheet">
+    <header class="cv-header">
+      <div class="cv-header__identity">
+        {{- with resources.Get "svg/logo.svg" -}}
+          {{ .Content | safeHTML }}
+        {{- end -}}
+        <div>
+          <h1 class="cv-header__name">{{ .Title }}</h1>
+          {{- with .Params.subtitle -}}
+          <p class="cv-header__subtitle">{{ . }}</p>
+          {{- end -}}
+        </div>
+      </div>
+
+      <ul class="cv-header__contact">
+        {{- with .Params.location -}}
+        <li>{{ . }}</li>
+        {{- end -}}
+        {{- with site.Params.email -}}
+        <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+        {{- end -}}
+        <li><a href="{{ site.BaseURL }}">chrispyke.com</a></li>
+        {{- with site.Params.github -}}
+        <li><a href="{{ . }}">github.com/ultrachrisp</a></li>
+        {{- end -}}
+      </ul>
+    </header>
+
+    {{- if fileExists "static/cv/chris-pyke-cv.pdf" -}}
+    <div class="cv-downloads">
+      <a class="btn" href="/cv/chris-pyke-cv.pdf" download>Download PDF (Print / Light)</a>
+      {{- if fileExists "static/cv/chris-pyke-cv-dark.pdf" -}}
+      <a class="btn btn--ghost" href="/cv/chris-pyke-cv-dark.pdf" download>Download PDF (Cyberpunk Dark)</a>
+      {{- end -}}
+    </div>
+    {{- end -}}
+
+    <div class="cv-body">
+      {{ .Content }}
+    </div>
+  </div>
 </article>
 {{ end }}

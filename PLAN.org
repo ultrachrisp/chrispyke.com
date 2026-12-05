@@ -222,19 +222,19 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
   - Build =layouts/experiments/list.html= (grid of lab cards with stack tags, load-mode indicator, and poster previews) and =layouts/experiments/single.html= (wide/full-bleed interactive stage above a centered =68ch= Org-mode technical postmortem).
   - Add an =archetypes/experiments/index.org= template so spinning up new Three.js/Canvas experiments in Emacs takes seconds.
 
-** TODO Phase 5: Single-Column Org-Mode CV & Styled PDF Pipeline (Private) [0/4]
-- [ ] *5.1 Consolidate CV into single-source =content/cv/index.org= (=#+DRAFT: true=)*
+** DONE Phase 5: Single-Column Org-Mode CV & Styled PDF Pipeline (Private) [4/4]
+- [X] *5.1 Consolidate CV into single-source =content/cv/index.org= (=#+DRAFT: true=)*
   - Merge content from =content/cv.html=, =content/cv-old.org=, and the technical skills summary in =content/posts/layout.org= into clean, semantic Org-mode headings and lists in =content/cv/index.org=.
   - Keep =#+DRAFT: true= (and remove legacy =content/cv.html= / =content/cv-old.org= + =layouts/cv-old/= once migrated) so production builds never publish =/cv/= until explicitly flipped.
-- [ ] *5.2 Build single-column =layouts/cv/single.html= & =assets/css/cv.css=*
+- [X] *5.2 Build single-column =layouts/cv/single.html= & =assets/css/cv.css=*
   - Design a sharp, recruiter-friendly single-column layout sharing the site's self-hosted fonts, comic-caption section headers, evolved =dot= separators, and =break-inside: avoid= role cards.
   - Configure =@page { size: A4; margin: 0; }= with a fixed full-page SVG PCB trace + subtle corner halftone border frame that renders cleanly across multi-page A4 exports.
-- [ ] *5.3 Create Playwright dual-PDF exporter (=scripts/build-cv-pdf.mjs=)*
+- [X] *5.3 Create Playwright dual-PDF exporter (=scripts/build-cv-pdf.mjs=)*
   - Script runs =hugo --buildDrafts --destination .cache/cv-site=, serves it locally on an ephemeral port, and uses headless Chromium via Playwright to export:
     1. =dist-cv/chris-pyke-cv.pdf= — *Comic-Light* edition (warm archival white, crisp dark ink, cyan/magenta accents, subtle silkscreen circuit border; printer & ATS friendly).
     2. =dist-cv/chris-pyke-cv-dark.pdf= — *Neon-Dark* edition (Night City dark background, glowing cyan/magenta HUD headers; tailored for screen viewing).
   - Verify selectable vector text, working clickable hyperlinks, and zero clipped lines across page breaks.
-- [ ] *5.4 Wire one-switch "Ready to Job Hunt" publish toggle*
+- [X] *5.4 Wire one-switch "Ready to Job Hunt" publish toggle*
   - Document and wire the publish workflow: setting =#+DRAFT: false= in =content/cv/index.org= automatically activates =/cv/= in the top navigation, renders the single-column web CV, and includes Light/Dark PDF download buttons.
 
 ** TODO Phase 6: Validation, Playwright Testing, Lighthouse & CI/CD [0/5]

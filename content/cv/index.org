@@ -1,0 +1,90 @@
+#+DATE: 2025-11-30T10:00:00+01:00
+#+TITLE: Chris Pyke
+#+SUBTITLE: Creative Technologist & Senior Front-End Engineer
+#+LOCATION: Amsterdam, Netherlands
+#+DRAFT: true
+#+TYPE: cv
+#+DESCRIPTION: Curriculum Vitae of Chris Pyke — Creative Technologist and Senior Front-End Engineer.
+
+* Work Experience
+
+** Front-end Engineer — Bird (formerly MessageBird)
+/Amsterdam, Netherlands {{< dot >}} January 2020 – November 2025/
+
+- Built new and enhanced existing React applications using TypeScript.
+- Decoupled an existing front-end from an internal-facing system and helped set up GitLab CI/CD pipelines to Google Cloud, enabling faster and more stable application development and deployment.
+- Moved between multiple products across the Engineering department, often serving as the sole front-end engineer on a team.
+- Frequently sought after by previous teams; strong relationship-building improved cross-team communication, dynamics, and ramp-up times.
+
+** Creative Technologist (Front-end) — Absa (formerly Barclays Africa Group)
+/Johannesburg, South Africa {{< dot >}} February 2016 – December 2019/
+
+- Part of the Africa Design Department, collaborating closely with UX and UI designers to ship cohesive experiences across new and existing platforms.
+- Introduced the bank to and deployed its first React application, scaling these applications across Africa using Adobe Experience Manager (AEM).
+- Motivated for and established the bank's first Augmented Reality (AR) and Virtual Reality (VR) capability across three cities.
+- Managed three interns remotely to produce AR proof-of-concept prototypes.
+- Consistently delivered high-risk, technically demanding briefs for high-exposure campaigns.
+
+** Senior Developer (Full-stack) — McCann Worldgroup
+/Sandton, South Africa {{< dot >}} January 2015 – December 2015/
+
+- Sole developer in the agency; partnered with designers, copywriters, and external studios to conceptualise, scope, build, deploy, and support digital campaigns.
+- Built and shipped a cross-platform mobile AR application in Unity (C# & Vuforia) to the Google Play and Apple App Stores on deadline.
+- Configured and maintained the agency's production server running both front-end and back-end campaign stacks.
+- Clients included: /McCann {{< dot >}} Nestlé {{< dot >}} Waltons {{< dot >}} Kauai {{< dot >}} UIP {{< dot >}} Chevrolet {{< dot >}} Isuzu {{< dot >}} Zurich {{< dot >}} Econet/
+
+** Freelance Developer (Full-stack)
+/Pretoria, South Africa {{< dot >}} January 2014 – December 2014/
+
+- Partnered directly with clients to define core objectives, technical direction, and realistic timelines.
+- Rapidly upskilled across diverse technology stacks to scope, build, and deploy bespoke projects.
+
+** Senior Developer (Front-end) — Gloo (merged into Ogilvy South Africa)
+/Greenside, South Africa {{< dot >}} June 2012 – December 2013/
+
+- Collaborated closely with designers to deliver award-winning advertising campaigns under tight timelines and budgets.
+- Brought in to stabilise time-critical projects, interface with key clients, and mentor junior developers and creatives.
+- Clients included: /BMW {{< dot >}} FNB {{< dot >}} MINI {{< dot >}} RMB {{< dot >}} Samsung {{< dot >}} SA Tourism/
+
+** Developer — LXi
+/Randburg, South Africa {{< dot >}} January 2011 – February 2012/
+
+- Sole developer responsible for scoping, reverse-engineering, and deploying touch, multi-touch, and motion-capture installations.
+- Clients included: /Paragon Group {{< dot >}} PwC {{< dot >}} Sanofi-Aventis {{< dot >}} SAP/
+
+** Flash & Web Developer — iLogic
+/Sandton, South Africa {{< dot >}} May 2010 – November 2010/
+
+- Delivered high-pressure interactive briefs from concept to launch across desktop, social media, and web.
+
+** English Teacher & Foreign Manager — ILA Vietnam & Aston Schools
+/Vietnam & China {{< dot >}} April 2005 – March 2009/
+
+- Taught IELTS, business, and general English across all age groups; co-managed a school of 200 students and mentored foreign teaching staff.
+- Presented peer workshops on /"Film & video in the classroom"/ and /"Interactive software in an educational setting"/.
+
+* Skills & Proficiencies
+
+- *Languages & Web:* TypeScript {{< dot >}} JavaScript {{< dot >}} HTML5 & Canvas {{< dot >}} Modern CSS {{< dot >}} WebGL / Three.js {{< dot >}} Python {{< dot >}} Scala {{< dot >}} Go {{< dot >}} C# {{< dot >}} C++ {{< dot >}} Emacs Lisp
+- *Frameworks & Tooling:* React {{< dot >}} Hugo {{< dot >}} Playwright {{< dot >}} Jest {{< dot >}} Git / Magit {{< dot >}} CI/CD (GitHub Actions, GitLab CI) {{< dot >}} Unity {{< dot >}} Adobe Experience Manager
+- *Hardware & Creative Tech:* ESP32 {{< dot >}} Arduino {{< dot >}} Raspberry Pi {{< dot >}} Individually Addressable LEDs (WS2813) {{< dot >}} MQTT {{< dot >}} AR / VR Prototyping
+- *Core Strengths:* Technical leadership & cross-disciplinary communication {{< dot >}} Design thinking & rapid prototyping {{< dot >}} Public speaking & mentoring {{< dot >}} Rapid upskilling in unfamiliar stacks
+
+* Education & Certifications
+
+- *[[https://threejs-journey.com/certificate/view/47289][Three.js Journey]]* — April 2025 – July 2025
+- *[[https://frontendmasters.com/u/Ultrachrisp/][Frontend Masters]]* — Continuous Learning (September 2020 – Present)
+- *[[https://www.coursera.org/account/accomplishments/certificate/NQ7GJD6E4UZR][Machine Learning (Stanford University / Coursera)]]* — July 2019
+- *[[https://www.coursera.org/account/accomplishments/specialization/LQ3SZPLYWTF7][Python for Everybody Specialisation (University of Michigan)]]* — January 2018
+- *[[https://www.coursera.org/account/accomplishments/specialization/3VS6JECTTJKS][Functional Programming in Scala Specialisation (EPFL)]]* — November 2016 – July 2017
+- *CELTA (Grade A, Cambridge University)* — Ho Chi Minh City, Vietnam (2006)
+- *Bachelor of Information Science (Multimedia)* — University of Pretoria (2001 – 2004) — Majors in Computer Science, Multimedia & English
+
+* Talks, Workshops & Initiatives
+
+- *[[https://slides.com/ultrachrisp/deck][Sweet Love Gateway]]* — Creative Coding Utrecht (May 2023), Bird / MessageBird (April 2020), Absa (October 2019), Retro Rabbit (May 2019)
+- *React Workshop* — Internal MessageBird Engineering Workshop (May 2022)
+- *[[https://slides.com/ultrachrisp/user-centered-design][User-Centered Design]]* — Guest Lecture, University of Pretoria (March 2019)
+- *[[https://www.afrikaburn.com][AfrikaBurn]] (2019)* — Build team lead & lighting engineer for /Sweet Love Gateway/ (40 m / 2,400 individually addressable LEDs controlled via ESP32 & MQTT); contributed to the original AfrikaBurn website theme (2010).
+- *University of Pretoria* — Industry advocate for VR curriculum; guest lecturer, workshop facilitator, and panelist.
+- *OppiKoppi (2010 – 2017)* — Conceptualised, prototyped, and led construction of multi-storey festival structures and interactive builds across seven consecutive years.
