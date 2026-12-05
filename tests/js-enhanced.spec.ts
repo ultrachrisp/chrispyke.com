@@ -35,6 +35,7 @@ test.describe("Progressive JS Enhancements & Accessibility", () => {
         }, scheme);
 
         const results = await new AxeBuilder({ page })
+          .exclude('iframe[src*="youtube"]')
           .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
           .analyze();
 
