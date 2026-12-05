@@ -12,7 +12,13 @@
 
   <div class="experiments-grid span-wide">
     {{- range .Pages -}}
+    {{- $exp := . -}}
     <article class="experiment-card card card--interactive halftone-corner">
+      {{- with $exp.Resources.GetMatch ($exp.Params.experiment_poster | default "poster.*") -}}
+      <a class="experiment-card__thumb" href="{{ $exp.RelPermalink }}" aria-hidden="true" tabindex="-1">
+        <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
+      </a>
+      {{- end -}}
       <header class="post-card__header">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         {{- if not .Date.IsZero -}}
@@ -24,7 +30,17 @@
       {{- else -}}
       <div class="experiment-card__summary">{{ .Summary }}</div>
       {{- end -}}
-      <a class="btn" href="{{ .RelPermalink }}">Launch &rarr;</a>
+      {{- with .Params.experiment_stack -}}
+      <ul class="stack-tags" aria-label="Tech stack">
+        {{- range . -}}
+        <li class="stack-tags__item">{{ . }}</li>
+        {{- end -}}
+      </ul>
+      {{- end -}}
+      <div class="experiment-card__footer">
+        <a class="btn" href="{{ .RelPermalink }}">Open Lab &rarr;</a>
+        <span class="experiment-card__mode">{{ if eq .Params.experiment_load "visible" }}AUTO-RUN{{ else }}CLICK-TO-RUN{{ end }}</span>
+      </div>
     </article>
     {{- end -}}
   </div>

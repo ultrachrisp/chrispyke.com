@@ -1,23 +1,9 @@
-{{- $module := .Get "module" -}}
-{{- $moduleUrl := .Get "url" -}}
-{{- $load := .Get "load" | default "click" -}}
-{{- $title := .Get "title" | default "Interactive Coding Experiment" -}}
-{{- $poster := .Get "poster" -}}
-<experiment-stage
-  class="experiment-stage card"
-  {{- with $module }} data-module="{{ . }}"{{ end }}
-  {{- with $moduleUrl }} data-module-url="{{ . }}"{{ end }}
-  data-load="{{ $load }}"
-  aria-label="{{ $title }}">
-  <figure class="experiment-stage__fallback">
-    {{- with $poster -}}
-      {{- with $.Page.Resources.GetMatch . -}}
-      <img src="{{ .RelPermalink }}" alt="{{ $title }} static preview" loading="lazy" decoding="async">
-      {{- end -}}
-    {{- end -}}
-    <figcaption>
-      <span>{{ $title }}</span>
-      <span class="no-js-badge">JavaScript required for interactive mode</span>
-    </figcaption>
-  </figure>
-</experiment-stage>
+{{ partial "experiment-stage.html" (dict
+  "page" $.Page
+  "module" (.Get "module")
+  "url" (.Get "url")
+  "load" (.Get "load" | default "click")
+  "title" (.Get "title" | default "Interactive Coding Experiment")
+  "poster" (.Get "poster")
+  "variant" "embedded"
+) }}

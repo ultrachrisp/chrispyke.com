@@ -1,14 +1,55 @@
 {{ define "main" }}
 <article class="experiment-single page-grid">
-  <header class="post__header">
-    <h1>{{ .Title }}</h1>
+  <header class="archive__header span-wide">
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;">
+      <span class="caption-tag caption-tag--cyan">EXPERIMENT</span>
+      {{- if not .Date.IsZero -}}
+      <span class="caption-tag">{{ .Date.Format "2006.01" }}</span>
+      {{- end -}}
+    </div>
+    <h1 class="chromatic-title">{{ .Title }}</h1>
     {{- with .Description -}}
-    <p class="post__subtitle">{{ . }}</p>
+    <p class="archive__intro" style="margin-bottom: 0;">{{ . }}</p>
+    {{- end -}}
+    {{- with .Params.experiment_stack -}}
+    <ul class="stack-tags" aria-label="Tech stack">
+      {{- range . -}}
+      <li class="stack-tags__item">{{ . }}</li>
+      {{- end -}}
+    </ul>
     {{- end -}}
   </header>
 
-  <div class="post__content prose">
-    {{ .Content }}
+  {{- if or .Params.experiment_module .Params.experiment_url -}}
+  <section class="span-wide card" style="padding: var(--space-4);">
+    {{ partial "experiment-stage.html" (dict
+      "page" .
+      "module" .Params.experiment_module
+      "url" .Params.experiment_url
+      "load" (.Params.experiment_load | default "click")
+      "title" .Title
+      "poster" .Params.experiment_poster
+      "variant" "full"
+    ) }}
+  </section>
+  {{- end -}}
+
+  {{- with .Content -}}
+  <div class="post__surface">
+    <div class="post__content prose">
+      {{ . }}
+    </div>
   </div>
+  {{- end -}}
+
+  <nav class="post-pagination" aria-label="Experiments navigation">
+    <a class="btn btn--ghost" href="{{ "experiments/" | relURL }}">&larr; All Experiments</a>
+  </nav>
 </article>
+{{ end }}
+
+{{ define "scripts" }}
+{{- if or .Params.experiment_module .Params.experiment_url -}}
+{{ partial "experiment-loader.html" . }}
+{{- end -}}
 {{ end }}

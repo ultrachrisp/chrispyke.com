@@ -40,3 +40,9 @@
   {{- end -}}
 </article>
 {{ end }}
+
+{{ define "scripts" }}
+{{- if .HasShortcode "experiment" -}}
+{{ partial "experiment-loader.html" . }}
+{{- end -}}
+{{ end }}

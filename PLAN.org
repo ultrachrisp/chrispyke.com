@@ -205,20 +205,20 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
   - Pause the =requestAnimationFrame= loop automatically when =document.hidden= is true, on coarse/low-power touch devices where pointer hover doesn't apply, or when an experiment dispatches =experiment:active= / enters fullscreen.
   - Document how to add, toggle, and tune background effects in =assets/background/README.org=.
 
-** TODO Phase 4: Runtime Coding Experiments Architecture [0/5]
-- [ ] *4.1 Define shared =ExperimentModule= TypeScript contract*
+** DONE Phase 4: Runtime Coding Experiments Architecture [5/5]
+- [X] *4.1 Define shared =ExperimentModule= TypeScript contract*
   - Create =assets/experiments/types.ts= defining =mount(container, context) => cleanupFn= where =context= provides current =theme= (=light= | =dark=), =reducedMotion=, and an =onThemeChange= subscriber.
-- [ ] *4.2 Build =<experiment-stage>= Custom Element & dual-mode runtime loader*
+- [X] *4.2 Build =<experiment-stage>= Custom Element & dual-mode runtime loader*
   - Create =assets/experiments/loader.ts= compiled via Hugo =js.Build= (=format: "esm"=, =Splitting: true=):
     - Supports *local bundled modules* (=data-module="spinning-svgs"= -> code-split local chunk) AND *external runtime ESM URLs* (=data-module-url="https://esm.sh/jsr/@ultrachrisp/..."=).
     - Supports =data-load="visible"= (=IntersectionObserver=) and =data-load="click"= (renders poster + comic ="LAUNCH EXPERIMENT"= button so heavy Three.js/WebGL demos never block initial page load).
     - Includes built-in HUD controls: =Pause/Resume=, =Reset=, and =Fullscreen= toggle, plus clean =ResizeObserver= & =disconnectedCallback= teardown.
-- [ ] *4.3 Build progressive no-JS fallback UI for experiment stages*
+- [X] *4.3 Build progressive no-JS fallback UI for experiment stages*
   - Inside =<experiment-stage>=, server-render a semantic =<figure>= with a crisp static SVG/WebP poster, caption, and a =@media (scripting: none)= comic notice badge explaining that the interactive canvas requires JavaScript while keeping the full technical write-up 100% readable.
-- [ ] *4.4 Port & upgrade =spinning-svgs= as Experiment #01*
+- [X] *4.4 Port & upgrade =spinning-svgs= as Experiment #01*
   - Migrate =content/experiments/spinningSVGs.org= to page bundle =content/experiments/spinning-svgs/index.org= (with =#+ALIASES: ["/experiments/spinningsvgs/"]=).
   - Wrap =@ultrachrisp/spinning-svgs= in =assets/experiments/spinning-svgs/index.ts= using the new =mount()= contract and feeding it theme-aware Spider-Verse/Cyberpunk colour palettes (switching dynamically when the user toggles Light/Dark mode!).
-- [ ] *4.5 Build =/experiments/= showcase & =experiment= single layout + starter template*
+- [X] *4.5 Build =/experiments/= showcase & =experiment= single layout + starter template*
   - Build =layouts/experiments/list.html= (grid of lab cards with stack tags, load-mode indicator, and poster previews) and =layouts/experiments/single.html= (wide/full-bleed interactive stage above a centered =68ch= Org-mode technical postmortem).
   - Add an =archetypes/experiments/index.org= template so spinning up new Three.js/Canvas experiments in Emacs takes seconds.
 

@@ -1,19 +1,29 @@
 {{ define "main" }}
-{{- $logo := resources.Get "svg/front.svg" -}}
+{{- $spotlight := site.GetPage "/experiments/spinning-svgs" -}}
 <section class="page-grid">
   <div class="home-hero span-wide">
     <div class="hero-stage card halftone-corner">
       <div class="hero-stage__header">
-        <span class="caption-tag caption-tag--cyan">LAB // 01</span>
-        <span class="caption-tag">SPINNING SVGS</span>
-      </div>
-      <figure class="experiment-preview" id="canvas">
-        {{- with $logo -}}
-        <img class="backupImage" src="{{ .RelPermalink }}" width="360" height="360" alt="Space Cowboy Coding geometric circuit mark" decoding="async">
+        <span class="caption-tag caption-tag--cyan">LAB // SPOTLIGHT</span>
+        {{- with $spotlight -}}
+        <span class="caption-tag">{{ .Title }}</span>
         {{- end -}}
-      </figure>
+      </div>
+      {{- with $spotlight -}}
+        {{ partial "experiment-stage.html" (dict
+          "page" .
+          "module" .Params.experiment_module
+          "url" .Params.experiment_url
+          "load" (.Params.experiment_load | default "visible")
+          "title" .Title
+          "poster" .Params.experiment_poster
+          "variant" "hero"
+        ) }}
+      {{- end -}}
       <div class="hero-stage__actions">
-        <a class="playMore" href="{{ "experiments/spinningsvgs/" | relURL }}">Play on a bigger canvas &rarr;</a>
+        {{- with $spotlight -}}
+        <a class="playMore" href="{{ .RelPermalink }}">Open full stage &amp; write-up &rarr;</a>
+        {{- end -}}
         <a class="section-link" href="{{ "experiments/" | relURL }}">All experiments &rarr;</a>
       </div>
     </div>
@@ -52,20 +62,5 @@
 {{ end }}
 
 {{ define "scripts" }}
-{{- with resources.Get "ts/homepage.ts" -}}
-  {{- $opts := dict
-    "minify" hugo.IsProduction
-    "sourceMap" (cond hugo.IsProduction "" "external")
-    "targetPath" "js/homepage.js"
-  -}}
-  {{- with . | js.Build $opts -}}
-    {{- if hugo.IsProduction -}}
-      {{- with . | fingerprint -}}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
-      {{- end -}}
-    {{- else -}}
-<script src="{{ .RelPermalink }}" defer></script>
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
+{{ partial "experiment-loader.html" . }}
 {{ end }}

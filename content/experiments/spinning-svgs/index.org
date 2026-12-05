@@ -1,0 +1,13 @@
+#+DATE: 2025-03-18T15:35:01+01:00
+#+TITLE: Spinning SVGs
+#+DRAFT: false
+#+ALIASES[]: /experiments/spinningsvgs/
+#+DESCRIPTION: Making SVGs play in HTML5 canvas using an offscreen sprite sheet
+#+EXPERIMENT_MODULE: spinning-svgs
+#+EXPERIMENT_LOAD: visible
+#+EXPERIMENT_POSTER: poster.svg
+#+EXPERIMENT_STACK[]: TypeScript HTML-Canvas SVG JSR
+
+Playful experiment attempting to use SVGs within HTML canvas. Rendering SVGs directly every frame was too expensive, so I copied them across to an offscreen sprite canvas and then blitted the needed sprite on each render cycle.
+
+I attempted to keep my files more functional in style, which allowed me to learn some things along the way. The code and its resulting effects aren't perfect, but good enough for what I was aiming for. Also, my kids loved playing with the imperfections, so I left them in.
