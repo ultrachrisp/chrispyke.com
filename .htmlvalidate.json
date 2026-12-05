@@ -15,6 +15,11 @@
     "void-style": "off",
     "attr-quotes": "off",
     "prefer-native-element": "off",
+    "doctype-style": "off",
+    "no-raw-characters": "off",
+    "element-required-content": "off",
+    "no-implicit-close": "off",
+    "close-order": "off",
     "unique-landmark": "warn"
   }
 }

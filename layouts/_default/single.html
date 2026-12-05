@@ -7,7 +7,7 @@
         <span class="caption-tag">LOG // {{ .Date.Format "2006.01" }}</span>
       </div>
       {{- end -}}
-      <h1 id="{{ .Title | urlize }}" class="chromatic-title">{{ .Title }}</h1>
+      <h1 id="{{ .Title | anchorize }}" class="chromatic-title">{{ .Title }}</h1>
       {{- if not .Date.IsZero -}}
       <div class="post__meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">Published: {{ .Date.Format "2006-01-02" }}</time>
