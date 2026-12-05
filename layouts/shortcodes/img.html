@@ -24,12 +24,10 @@
     {{- $origSrcset = slice (printf "%s %dw" $orig.RelPermalink $orig.Width) -}}
   {{- end -}}
 
-  {{- $fallbackImg := cond (gt $orig.Width 800) ($orig.Resize "800x") $orig -}}
-<picture class="post-picture{{ with $classes }} {{ . }}{{ end }}">
+  {{- $fallbackImg := cond (gt $orig.Width 1000) ($orig.Resize "1000x") $orig -}}
+<picture class="post-picture{{ with $classes }} {{ . }}{{ end }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
   <source type="image/webp" srcset="{{ delimit $webpSrcset ", " }}" sizes="{{ $sizes }}">
   <img
-    class="{{ $classes }}"
-    {{- with $style }} style="{{ . | safeCSS }}"{{ end }}
     src="{{ $fallbackImg.RelPermalink }}"
     srcset="{{ delimit $origSrcset ", " }}"
     sizes="{{ $sizes }}"

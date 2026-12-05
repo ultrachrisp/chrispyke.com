@@ -1,4 +1,4 @@
-/* Single-column CV styling (Web + A4 PDF Paged CSS) */
+/* Single-column CV styling (Web + Full-Bleed A4 PDF Paged CSS) */
 :root {
   --cv-bg: var(--bg-canvas);
   --cv-surface: var(--bg-surface);
@@ -19,6 +19,21 @@
   box-shadow: var(--card-shadow);
   padding: clamp(1.5rem, 4vw, 3rem);
   overflow: hidden;
+}
+
+.cv-print-layout {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.cv-print-layout td {
+  padding: 0;
+  border: 0;
+}
+
+.cv-print-chrome {
+  display: none;
 }
 
 .cv-page-frame {
@@ -106,8 +121,10 @@
   color: #11131a;
   border: 2px solid #11131a;
   box-shadow: 3px 3px 0 var(--cv-cyan);
+  break-after: avoid;
 }
 
+.cv-body > :first-child h2,
 .cv-body h2:first-child {
   margin-top: 0;
 }
@@ -123,7 +140,8 @@
   break-after: avoid;
 }
 
-.cv-body h3 + p {
+.cv-body h3 + p,
+.cv-body .outline-text-3 > p:first-child {
   margin-bottom: var(--space-2);
   padding-left: calc(var(--space-3) + 3px);
   font-family: var(--font-mono);
@@ -158,19 +176,22 @@
   background: var(--cv-surface);
 }
 
-.cv-body div[id^="outline-container-"] {
-  break-inside: avoid-page;
+/* Avoid splitting individual roles, but allow top-level sections to flow across pages */
+.cv-body .outline-3 {
+  break-inside: avoid;
 }
 
-/* Print / Playwright A4 PDF Export */
+/* Full-Bleed Edge-to-Edge A4 PDF Export */
 @page {
   size: A4;
-  margin: 14mm 16mm;
+  margin: 0;
 }
 
 @media print {
   html,
   body {
+    margin: 0 !important;
+    padding: 0 !important;
     background: var(--cv-bg) !important;
     color: var(--cv-ink) !important;
     -webkit-print-color-adjust: exact !important;
@@ -189,16 +210,23 @@
 
   .site-main {
     padding: 0 !important;
+    margin: 0 !important;
   }
 
   .page-grid {
     display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
+  /* Full-bleed repeating background color + PCB/halftone frame on every A4 page */
   .cv-page-frame {
     display: block !important;
     position: fixed;
-    inset: -14mm -16mm;
+    inset: 0;
+    width: 210mm;
+    height: 297mm;
+    background: var(--cv-bg);
     z-index: 0;
     pointer-events: none;
   }
@@ -206,6 +234,7 @@
   .cv-frame-svg {
     width: 100%;
     height: 100%;
+    display: block;
   }
 
   .cv-sheet {
@@ -216,6 +245,23 @@
     box-shadow: none !important;
     padding: 0 !important;
     overflow: visible !important;
+  }
+
+  /* Repeating top & bottom page margins inside full-bleed sheet */
+  .cv-print-chrome {
+    display: table-header-group;
+  }
+
+  tfoot.cv-print-chrome {
+    display: table-footer-group;
+  }
+
+  .cv-print-spacer {
+    height: 13mm;
+  }
+
+  .cv-print-cell {
+    padding-inline: 15mm !important;
   }
 
   .cv-header {
@@ -255,7 +301,8 @@
     font-size: 10.5pt;
   }
 
-  .cv-body h3 + p {
+  .cv-body h3 + p,
+  .cv-body .outline-text-3 > p:first-child {
     margin-bottom: 4pt;
     font-size: 8pt;
   }

@@ -18,45 +18,59 @@
 
 <article class="cv page-grid">
   <div class="cv-sheet">
-    <header class="cv-header">
-      <div class="cv-header__identity">
-        {{- with resources.Get "svg/logo.svg" -}}
-          {{ .Content | safeHTML }}
-        {{- end -}}
-        <div>
-          <h1 class="cv-header__name">{{ .Title }}</h1>
-          {{- with .Params.subtitle -}}
-          <p class="cv-header__subtitle">{{ . }}</p>
-          {{- end -}}
-        </div>
-      </div>
+    <table class="cv-print-layout" role="presentation">
+      <thead class="cv-print-chrome">
+        <tr><td class="cv-print-spacer"></td></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cv-print-cell">
+            <header class="cv-header">
+              <div class="cv-header__identity">
+                {{- with resources.Get "svg/logo.svg" -}}
+                  {{ .Content | safeHTML }}
+                {{- end -}}
+                <div>
+                  <h1 class="cv-header__name">{{ .Title }}</h1>
+                  {{- with .Params.subtitle -}}
+                  <p class="cv-header__subtitle">{{ . }}</p>
+                  {{- end -}}
+                </div>
+              </div>
 
-      <ul class="cv-header__contact">
-        {{- with .Params.location -}}
-        <li>{{ . }}</li>
-        {{- end -}}
-        {{- with site.Params.email -}}
-        <li><a href="mailto:{{ . }}">{{ . }}</a></li>
-        {{- end -}}
-        <li><a href="{{ site.BaseURL }}">chrispyke.com</a></li>
-        {{- with site.Params.github -}}
-        <li><a href="{{ . }}">github.com/ultrachrisp</a></li>
-        {{- end -}}
-      </ul>
-    </header>
+              <ul class="cv-header__contact">
+                {{- with .Params.location -}}
+                <li>{{ . }}</li>
+                {{- end -}}
+                {{- with site.Params.email -}}
+                <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+                {{- end -}}
+                <li><a href="{{ site.BaseURL }}">chrispyke.com</a></li>
+                {{- with site.Params.github -}}
+                <li><a href="{{ . }}">github.com/ultrachrisp</a></li>
+                {{- end -}}
+              </ul>
+            </header>
 
-    {{- if fileExists "static/cv/chris-pyke-cv.pdf" -}}
-    <div class="cv-downloads">
-      <a class="btn" href="/cv/chris-pyke-cv.pdf" download>Download PDF (Print / Light)</a>
-      {{- if fileExists "static/cv/chris-pyke-cv-dark.pdf" -}}
-      <a class="btn btn--ghost" href="/cv/chris-pyke-cv-dark.pdf" download>Download PDF (Cyberpunk Dark)</a>
-      {{- end -}}
-    </div>
-    {{- end -}}
+            {{- if fileExists "static/cv/chris-pyke-cv.pdf" -}}
+            <div class="cv-downloads">
+              <a class="btn" href="/cv/chris-pyke-cv.pdf" download>Download PDF (Print / Light)</a>
+              {{- if fileExists "static/cv/chris-pyke-cv-dark.pdf" -}}
+              <a class="btn btn--ghost" href="/cv/chris-pyke-cv-dark.pdf" download>Download PDF (Cyberpunk Dark)</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
 
-    <div class="cv-body">
-      {{ .Content }}
-    </div>
+            <div class="cv-body">
+              {{ .Content }}
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot class="cv-print-chrome">
+        <tr><td class="cv-print-spacer"></td></tr>
+      </tfoot>
+    </table>
   </div>
 </article>
 {{ end }}
