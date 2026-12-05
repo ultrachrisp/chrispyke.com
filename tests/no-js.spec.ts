@@ -30,9 +30,8 @@ test.describe("Zero-JS Baseline (javaScriptEnabled: false)", () => {
     await expect(page.locator('script[src*="experiment-loader"]')).toHaveCount(0);
   });
 
-  test("experiment pages show static SVG poster and no-JS notice badge", async ({ page }) => {
+  test("experiment pages show no-JS notice badge and full write-up", async ({ page }) => {
     await page.goto("/experiments/spinning-svgs/");
-    await expect(page.locator("experiment-stage .experiment-stage__poster")).toBeVisible();
     await expect(page.locator("experiment-stage .no-js-badge")).toBeVisible();
     await expect(page.locator(".prose")).toContainText("offscreen sprite canvas");
   });

@@ -71,17 +71,19 @@
   }
 
   /* Zero-JS CSS theme override via :has() + JS persistence via [data-theme] */
-  :root:has(#theme-light:checked),
-  :root[data-theme="light"] {
+  :root:has(#theme-light:checked) {
     color-scheme: light;
   }
 
-  :root:has(#theme-dark:checked),
-  :root[data-theme="dark"] {
+  :root:has(#theme-dark:checked) {
     color-scheme: dark;
   }
 
-  :root:has(#theme-auto:checked) {
-    color-scheme: light dark;
+  html[data-theme="light"]:root {
+    color-scheme: light !important;
+  }
+
+  html[data-theme="dark"]:root {
+    color-scheme: dark !important;
   }
 }

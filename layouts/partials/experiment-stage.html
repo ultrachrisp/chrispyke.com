@@ -1,9 +1,7 @@
-{{- $page := .page -}}
 {{- $module := .module -}}
 {{- $moduleUrl := .url -}}
 {{- $load := .load | default "click" -}}
 {{- $title := .title | default "Interactive Coding Experiment" -}}
-{{- $poster := .poster -}}
 {{- $variant := .variant | default "default" -}}
 
 {{- if and (not $moduleUrl) $module -}}
@@ -26,18 +24,6 @@
   {{- end -}}
 {{- end -}}
 
-{{- $posterRes := false -}}
-{{- if and $poster $page -}}
-  {{- with $page.Resources.GetMatch $poster -}}
-    {{- $posterRes = . -}}
-  {{- end -}}
-{{- end -}}
-{{- if and (not $posterRes) $poster -}}
-  {{- with resources.Get $poster -}}
-    {{- $posterRes = . -}}
-  {{- end -}}
-{{- end -}}
-
 <experiment-stage
   class="experiment-stage experiment-stage--{{ $variant }}"
   {{- with $moduleUrl }} data-module-url="{{ . }}"{{ end }}
@@ -45,13 +31,7 @@
   data-title="{{ $title }}"
   role="region"
   aria-label="{{ $title }}">
-  <figure class="experiment-stage__fallback">
-    {{- if $posterRes -}}
-    <img class="experiment-stage__poster" src="{{ $posterRes.RelPermalink }}" alt="{{ $title }} static preview" loading="lazy" decoding="async">
-    {{- end -}}
-    <figcaption class="experiment-stage__caption">
-      <span class="caption-tag">{{ $title }}</span>
-      <span class="caption-tag caption-tag--magenta no-js-badge">JS required for interactive lab</span>
-    </figcaption>
-  </figure>
+  <div class="experiment-stage__fallback">
+    <span class="caption-tag caption-tag--magenta no-js-badge">JavaScript required for interactive lab</span>
+  </div>
 </experiment-stage>

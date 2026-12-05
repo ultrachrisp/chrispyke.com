@@ -268,3 +268,4 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
 - [ ] =/cv/= and CV PDFs do *not* exist in =public/=, while =npm run build:cv= cleanly outputs both Light and Dark single-column A4 PDFs.
 - [ ] =@axe-core/playwright= reports 0 accessibility violations in both Light ("Comic Print") and Dark ("Night City") modes.
 - [ ] Lighthouse CI scores >= 95 across all audited routes on both mobile and desktop presets.
+f

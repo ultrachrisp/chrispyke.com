@@ -9,7 +9,7 @@
 
 Write-up for your experiment goes here. Everything in this document renders as semantic zero-JS HTML below the interactive stage.
 
-* Notes & Learnings
+** Notes & Learnings
 
 - What problem or visual idea sparked this experiment?
 - What worked well, and what weird quirks were worth keeping?

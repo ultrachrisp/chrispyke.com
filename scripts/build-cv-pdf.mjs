@@ -87,6 +87,8 @@ async function main() {
       await page.goto(`${url}/cv/`, { waitUntil: "networkidle" });
       await page.evaluate((theme) => {
         document.documentElement.dataset.theme = theme;
+        const radio = document.getElementById(`theme-${theme}`);
+        if (radio) radio.checked = true;
       }, variant.scheme);
       await page.evaluate(() => document.fonts.ready);
 

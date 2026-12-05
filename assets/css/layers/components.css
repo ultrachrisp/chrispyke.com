@@ -616,7 +616,7 @@
   .experiment-stage__fallback {
     position: relative;
     margin: 0;
-    min-height: 320px;
+    min-height: 360px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -627,21 +627,13 @@
   }
 
   .experiment-stage--full .experiment-stage__fallback {
-    min-height: 55vh;
+    min-height: 68vh;
   }
 
-  .experiment-stage__poster {
-    width: 100%;
-    max-height: 440px;
-    object-fit: cover;
-    border: 2px solid var(--border-ink);
-  }
-
-  .experiment-stage__caption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-2);
+  @media (scripting: enabled) {
+    experiment-stage[data-load="visible"] .experiment-stage__fallback {
+      display: none;
+    }
   }
 
   .experiment-card {

@@ -86,7 +86,7 @@ VR has the ability to expose you to something that is very close to the real-dea
 
    This partially explains why adoption of AR & VR has been slow. AR & VR are great marketing opportunities but our toolbox is full of existing and dependable 2D tools. We are still searching for problems that are better solved in 3D. And finding problems that are inherently 3D in nature is trickier than expected.
 
-**  A Failed Utopia Revisited
+** A Failed Utopia Revisited
    {{< img name="roc_meatSpace.jpg" classes="right corners" alt="More humble in the real world" >}}
    Late in 2017, a cunning plan was conceptualised and pitched. Those involved did not think much of its chance of success, but they persevered. What took shape by mid 2018 was a VR capability across Cape Town, Johannesburg & Pretoria, South Africa. From this spark, and through the a ton of further hard work and dedication from [[https://za.linkedin.com/in/koos-de-beer-21425b8][Koos]], the [[http://vri.up.ac.za/][VRI Lab]] was born and is still going strong today. Unfortunately, not so for the Cape Town or Johannesburg teams.
 
