@@ -1,7 +1,8 @@
 #+DATE: 2019-07-18T10:09:06+02:00
 #+TITLE: About
-#+DRAFT: true
+#+DRAFT: false
 #+TYPE: about
+#+DESCRIPTION: About Chris Pyke — Space Cowboy Coder, creative technologist, and front-end engineer.
 
 My name is Chrisp, and I'm a 'space cowboy coder'. 
 

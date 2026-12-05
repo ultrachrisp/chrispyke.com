@@ -1,18 +1,31 @@
-<footer>
-  <div>
-    <a
-      href="https://github.com/ultrachrisp"
-      aria-label="github"
-      target="_blank"
-    >
-      <span class="icon-github"></span>
-    </a>
-    {{ partial "lineSpacer.html" . }}
-    <a href="mailto:info@chrispyke.com" aria-label="email" target="_blank">
-      <span class="icon-envelope"></span>
-    </a>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__meta">
+      &copy; {{ now.Year }} {{ site.Params.author }} &middot; Built with Hugo &amp; zero-JS-first HTML/CSS.
+    </p>
+    <ul class="site-footer__links" aria-label="Social and feeds">
+      {{- with site.Params.github -}}
+      <li>
+        <a href="{{ . }}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+          {{ partial "icon.html" (dict "name" "github") }}
+          <span class="sr-only">GitHub</span>
+        </a>
+      </li>
+      {{- end -}}
+      {{- with site.Params.email -}}
+      <li>
+        <a href="mailto:{{ . }}" aria-label="Email {{ site.Params.author }}">
+          {{ partial "icon.html" (dict "name" "email") }}
+          <span class="sr-only">Email</span>
+        </a>
+      </li>
+      {{- end -}}
+      <li>
+        <a href="{{ "index.xml" | relURL }}" aria-label="RSS Feed">
+          {{ partial "icon.html" (dict "name" "rss") }}
+          <span class="sr-only">RSS</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </footer>
-
-</body>
-</html>

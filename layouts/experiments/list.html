@@ -1,0 +1,29 @@
+{{ define "main" }}
+<section class="experiments-list page-grid">
+  <header class="archive__header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Content -}}
+    <div class="archive__intro">{{ . }}</div>
+    {{- end -}}
+  </header>
+
+  <div class="experiments-grid">
+    {{- range .Pages -}}
+    <article class="experiment-card card">
+      <header>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- if not .Date.IsZero -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{- end -}}
+      </header>
+      {{- with .Description -}}
+      <p>{{ . }}</p>
+      {{- else -}}
+      <div class="experiment-card__summary">{{ .Summary }}</div>
+      {{- end -}}
+      <a class="read-more" href="{{ .RelPermalink }}">Open experiment &rarr;</a>
+    </article>
+    {{- end -}}
+  </div>
+</section>
+{{ end }}

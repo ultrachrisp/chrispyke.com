@@ -9,18 +9,18 @@
 This document defines the architecture, visual design system, progressive enhancement strategy, testing suite, CI/CD pipeline, and step-by-step implementation plan for reworking =chrispyke.com= into a **zero-JS-first blog and interactive coding experiment showcase**.
 
 ** Locked-In Decisions
-| Area                    | Decision                                                                                                         |
-|-------------------------+------------------------------------------------------------------------------------------------------------------|
-| *Site Generator & Repo* | Single-framework modernized *Hugo* + *ESBuild ESM Web-Component islands* in *1 repository*                       |
-| *Zero-JS Baseline*      | 100% of navigation, blog posts, about page, experiment write-ups, and theme switching work with JS disabled      |
-| *Experiment Loader*     | Dual-mode runtime =import()= loader supporting both local =assets/experiments/*= TS modules & external JSR/CDN URLs |
-| *Experiment Activation* | Per-experiment Org frontmatter (=visible= via =IntersectionObserver= for light sketches; =click= for heavy WebGL/Three.js) |
-| *Visual Theme*          | *Spider-Verse × Cyberpunk × PCB Circuitry* — bold framing on landing & desktop margins, calm readable blog prose |
-| *Color Modes*           | Native CSS =light-dark()= following OS + zero-JS CSS =:has()= toggle (persisted to =localStorage= when JS is on) |
-| *Background System*     | Isolated in =assets/background/= — pure CSS =@keyframes= circuit pulses (no-JS) + cursor/scroll field (JS)       |
-| *Active Nav Sections*   | =Home=, =Posts= (=/posts/=), =Experiments= (=/experiments/=), =About= (=/about/=)                                |
-| *CV Strategy*           | Single =content/cv/index.org= (=#+DRAFT: true=, *unpublished* publicly) generating Light + Dark A4 PDFs via Playwright |
-| *Analytics*             | Remove client-side Google Analytics completely (strict 0-JS blog, full privacy, 100 Lighthouse)                  |
+| Area                    | Decision                                                                                                                    |
+|-------------------------+-----------------------------------------------------------------------------------------------------------------------------|
+| *Site Generator & Repo* | Single-framework modernized *Hugo* + *ESBuild ESM Web-Component islands* in *1 repository*                                  |
+| *Zero-JS Baseline*      | 100% of navigation, blog posts, about page, experiment write-ups, and theme switching work with JS disabled                 |
+| *Experiment Loader*     | Dual-mode runtime =import()= loader supporting both local =assets/experiments/*= TS modules & external JSR/CDN URLs         |
+| *Experiment Activation* | Per-experiment Org frontmatter (=visible= via =IntersectionObserver= for light sketches; =click= for heavy WebGL/Three.js)  |
+| *Visual Theme*          | *Spider-Verse × Cyberpunk × PCB Circuitry* — bold framing on landing & desktop margins, calm readable blog prose            |
+| *Color Modes*           | Native CSS =light-dark()= following OS + zero-JS CSS =:has()= toggle (persisted to =localStorage= when JS is on)            |
+| *Background System*     | Isolated in =assets/background/= — pure CSS =@keyframes= circuit pulses (no-JS) + cursor/scroll field (JS)                  |
+| *Active Nav Sections*   | =Home=, =Posts= (=/posts/=), =Experiments= (=/experiments/=), =About= (=/about/=)                                           |
+| *CV Strategy*           | Single =content/cv/index.org= (=#+DRAFT: true=, *unpublished* publicly) generating Light + Dark A4 PDFs via Playwright      |
+| *Analytics*             | Remove client-side Google Analytics completely (strict 0-JS blog, full privacy, 100 Lighthouse)                             |
 | *CI/CD & Hosting*       | GitHub Actions validating HTML, types, links, Playwright (No-JS + JS + Axe), & Lighthouse CI before Cloudflare Pages deploy |
 
 * Target Repository Structure
@@ -110,18 +110,18 @@ chrispyke.com/
 ** Dual Color Palette (=tokens.css=)
 Built with native CSS =color-scheme: light dark= and =light-dark()= so OS preferences apply instantaneously with zero JS, enhanced with a zero-JS CSS =:has()= radio switch in the header/footer (and optional =localStorage= sync when JS is active).
 
-| Token Role            | Light: "Comic Print / Earth-65" | Dark: "Night City / Earth-42" | Usage Notes                                                 |
-|-----------------------+---------------------------------+-------------------------------+-------------------------------------------------------------|
-| =--bg-canvas=         | =#FFFDF7= (Warm Newsprint)      | =#0A0B12= (Midnight Ink)      | Root background behind PCB circuit layer                    |
-| =--bg-surface=        | =#FFFFFF=                       | =#121524=                     | Article cards, nav bar, & panel interiors                   |
-| =--bg-elevated=       | =#F4F0E6=                       | =#1A1F35=                     | Code blocks, callouts, & metadata bars                      |
-| =--text-primary=      | =#141720= (>15:1 contrast)      | =#ECF0F8= (>14:1 contrast)    | Long-form body text — calm, crisp, zero halation            |
-| =--text-muted=        | =#4A5168=                       | =#94A0B8=                     | Timestamps, silkscreen labels, captions                     |
-| =--border-ink=        | =#11131A= (2px bold comic ink)  | =#2A3252= (base) / =#00F0FF=  | Sharp comic panel framing & chamfer strokes                 |
-| =--accent-cyan=       | =#007FA3= (text) / =#00E5FF=    | =#00F0FF= (Electric Cyan)     | Primary interactive accent, circuit data pulses, shadows    |
-| =--accent-magenta=    | =#C80050= (text) / =#FF1E7A=    | =#FF2A85= (Prowler Magenta)   | Secondary accent, hover chromatic split, active badges      |
-| =--accent-volt=       | =#FFD600= (with =#11131A= text) | =#FFE600= (with =#0A0B12= text)| Comic narrator caption boxes (=[ LAB // 01 ]=, =NEW=)       |
-| =--trace-idle=        | =#E5DFD3= (Silkscreen stone)    | =#171D33= (Subtle etched PCB) | Passive background circuit lines (never competes with text) |
+| Token Role         | Light: "Comic Print / Earth-65" | Dark: "Night City / Earth-42"   | Usage Notes                                                 |
+|--------------------+---------------------------------+---------------------------------+-------------------------------------------------------------|
+| =--bg-canvas=      | =#FFFDF7= (Warm Newsprint)      | =#0A0B12= (Midnight Ink)        | Root background behind PCB circuit layer                    |
+| =--bg-surface=     | =#FFFFFF=                       | =#121524=                       | Article cards, nav bar, & panel interiors                   |
+| =--bg-elevated=    | =#F4F0E6=                       | =#1A1F35=                       | Code blocks, callouts, & metadata bars                      |
+| =--text-primary=   | =#141720= (>15:1 contrast)      | =#ECF0F8= (>14:1 contrast)      | Long-form body text — calm, crisp, zero halation            |
+| =--text-muted=     | =#4A5168=                       | =#94A0B8=                       | Timestamps, silkscreen labels, captions                     |
+| =--border-ink=     | =#11131A= (2px bold comic ink)  | =#2A3252= (base) / =#00F0FF=    | Sharp comic panel framing & chamfer strokes                 |
+| =--accent-cyan=    | =#007FA3= (text) / =#00E5FF=    | =#00F0FF= (Electric Cyan)       | Primary interactive accent, circuit data pulses, shadows    |
+| =--accent-magenta= | =#C80050= (text) / =#FF1E7A=    | =#FF2A85= (Prowler Magenta)     | Secondary accent, hover chromatic split, active badges      |
+| =--accent-volt=    | =#FFD600= (with =#11131A= text) | =#FFE600= (with =#0A0B12= text) | Comic narrator caption boxes (=[ LAB // 01 ]=, =NEW=)       |
+| =--trace-idle=     | =#E5DFD3= (Silkscreen stone)    | =#171D33= (Subtle etched PCB)   | Passive background circuit lines (never competes with text) |
 
 ** Typography (Self-Hosted WOFF2, Zero Google Fonts Network Calls)
 - *Display / Headings (=--font-display=)*: =Space Grotesk= (variable WOFF2) — geometric, punchy, tech-comic personality for =h1=–=h4= and hero callouts.
@@ -150,26 +150,26 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
 
 * Implementation Roadmap
 
-** TODO Phase 1: Repository Hygiene, Hugo Modernisation & Base Shell [0/6]
-- [ ] *1.1 Clean up legacy artifacts & Git ignore rules*
+** DONE Phase 1: Repository Hygiene, Hugo Modernisation & Base Shell [6/6]
+- [X] *1.1 Clean up legacy artifacts & Git ignore rules*
   - Remove stray WSL Zone.Identifier files (=layouts/experiment/*.Zone.Identifier=) and =.hugo_build.lock=.
   - Fix trailing whitespace on =*Zone.Identifier= in =.gitignore= and add =.cache/=, =dist-cv/=, =playwright-report/=, =test-results/=, and =.lighthouseci/=.
-- [ ] *1.2 Migrate =config.json= to =hugo.toml= & drop Google Analytics*
+- [X] *1.2 Migrate =config.json= to =hugo.toml= & drop Google Analytics*
   - Configure =hugo.toml= with clean taxonomies, menus (=Home=, =Posts=, =Experiments=, =About=), RSS, =enableRobotsTXT = true=, and =params.showCV = false=.
   - Configure =markup.highlight= with Chroma CSS classes (=noClasses = false=) so code blocks adapt seamlessly to Light and Dark themes without inline styles or client JS.
   - Remove =googleAnalytics= from config and =layouts/partials/head.html=.
-- [ ] *1.3 Consolidate content paths & preserve URL backwards compatibility*
+- [X] *1.3 Consolidate content paths & preserve URL backwards compatibility*
   - Move =content/post/1st-northam/= into =content/posts/1st-northam/= and add =#+ALIASES: ["/post/1st-northam/"]= so existing links redirect cleanly.
   - Update internal =/post/almighty-prototype/= references in existing Org posts to =/posts/almighty-prototype/= (plus add alias on =almighty-prototype=).
   - Add =content/posts/_index.org= and =content/experiments/_index.org= section headers.
   - Revive and update =content/about.org= (=#+DRAFT: false=).
-- [ ] *1.4 Self-host fonts & replace IcoMoon font with inline SVGs*
+- [X] *1.4 Self-host fonts & replace IcoMoon font with inline SVGs*
   - Add subsetted variable =.woff2= files (=Space Grotesk=, =IBM Plex Sans= / =Plus Jakarta Sans=, =JetBrains Mono=) under =static/fonts/= with =font-display: swap=.
   - Replace =static/fonts/icomoon.*= and =assets/css/iconmoon.css= with crisp inline SVG partials (GitHub, Email, RSS, External Link, Sun/Moon/Auto, Play/Fullscreen).
-- [ ] *1.5 Refactor templates around semantic =layouts/_default/baseof.html=*
+- [X] *1.5 Refactor templates around semantic =layouts/_default/baseof.html=*
   - Introduce =baseof.html= with skip-to-content link (=<a class="skip-link" href="#main-content">=), semantic =<header>=, =<nav aria-label="Primary">=, =<main id="main-content">=, and =<footer>=.
   - Ensure navigation uses =site.Menus.main= and conditionally renders =/cv/= only if =site.GetPage "/cv"= is published.
-- [ ] *1.6 Upgrade Org-compatible Hugo shortcodes*
+- [X] *1.6 Upgrade Org-compatible Hugo shortcodes*
   - Modernise =layouts/shortcodes/img.html= to emit =<picture>= with Hugo-generated =.webp= sources, explicit =width= and =height= attributes (guaranteeing =CLS = 0=), =loading="lazy"=, and =decoding="async"=.
   - Keep =svg.html=, =break.html=, and =dot.html= 100% compatible with all existing =.org= posts, and add =experiment.html= shortcode for embedding interactive demos inside blog posts if desired.
 

@@ -1,14 +1,44 @@
-{{ $style := .Get "style"}}
-{{ $classes := .Get "classes"}}
-{{ $altText := .Get "alt"}}
-{{ with $.Page.Resources.GetMatch (.Get "name") }}
-<img class="{{ $classes }}" style="{{ $style | safeCSS }}"
-     sizes="(max-width: 1200px) 100vw, 1200px"
-     srcset="{{ (.Resize "320x").RelPermalink }} 320w,
-     {{ (.Resize "600x").RelPermalink }} 600w,
-     {{ (.Resize "1200x").RelPermalink }} 1200w,
-     {{ (.Resize "1500x").RelPermalink }} 1500w"
-     src="{{ (.Resize "600x").RelPermalink }}" alt="{{$altText}}"/>
-{{ else }}
-could not find image
-{{ end }}
+{{- $style := .Get "style" -}}
+{{- $classes := .Get "classes" -}}
+{{- $altText := .Get "alt" | default "" -}}
+{{- $sizes := .Get "sizes" | default "(max-width: 900px) 100vw, 800px" -}}
+{{- $widths := slice 320 600 1000 1400 -}}
+
+{{- with $.Page.Resources.GetMatch (.Get "name") -}}
+  {{- $orig := . -}}
+  {{- $webpSrcset := slice -}}
+  {{- $origSrcset := slice -}}
+
+  {{- range $w := $widths -}}
+    {{- if le $w $orig.Width -}}
+      {{- $resizedWebp := $orig.Resize (printf "%dx webp" $w) -}}
+      {{- $resizedOrig := $orig.Resize (printf "%dx" $w) -}}
+      {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $resizedWebp.RelPermalink $w) -}}
+      {{- $origSrcset = $origSrcset | append (printf "%s %dw" $resizedOrig.RelPermalink $w) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if eq (len $origSrcset) 0 -}}
+    {{- $fallbackWebp := $orig.Resize (printf "%dx webp" $orig.Width) -}}
+    {{- $webpSrcset = slice (printf "%s %dw" $fallbackWebp.RelPermalink $orig.Width) -}}
+    {{- $origSrcset = slice (printf "%s %dw" $orig.RelPermalink $orig.Width) -}}
+  {{- end -}}
+
+  {{- $fallbackImg := cond (gt $orig.Width 800) ($orig.Resize "800x") $orig -}}
+<picture class="post-picture{{ with $classes }} {{ . }}{{ end }}">
+  <source type="image/webp" srcset="{{ delimit $webpSrcset ", " }}" sizes="{{ $sizes }}">
+  <img
+    class="{{ $classes }}"
+    {{- with $style }} style="{{ . | safeCSS }}"{{ end }}
+    src="{{ $fallbackImg.RelPermalink }}"
+    srcset="{{ delimit $origSrcset ", " }}"
+    sizes="{{ $sizes }}"
+    width="{{ $fallbackImg.Width }}"
+    height="{{ $fallbackImg.Height }}"
+    alt="{{ $altText }}"
+    loading="lazy"
+    decoding="async">
+</picture>
+{{- else -}}
+<!-- shortcode img: resource "{{ .Get "name" }}" not found -->
+{{- end -}}

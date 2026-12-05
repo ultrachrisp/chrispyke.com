@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "en" }}">
+  <head>
+    {{ partial "head.html" . }}
+    {{ block "head-extra" . }}{{ end }}
+  </head>
+  <body class="section-{{ .Section | default "home" }} kind-{{ .Kind }}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="site-bg" aria-hidden="true"></div>
+
+    {{ partial "header.html" . }}
+
+    <main id="main-content" class="site-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "footer.html" . }}
+
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

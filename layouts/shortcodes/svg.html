@@ -1,9 +1,14 @@
-{{ $style := .Get "style"}}
-{{ $classes := .Get "classes"}}
-{{ $altText := .Get "alt"}}
-
-{{ with $.Page.Resources.GetMatch (.Get "name") }}
-<img class="{{ $classes }}" style="{{ $style | safeCSS }}" src="{{ .RelPermalink }}" alt="{{ $altText }}"/>
-{{ else }}
-could not find image
-{{ end }}
+{{- $style := .Get "style" -}}
+{{- $classes := .Get "classes" -}}
+{{- $altText := .Get "alt" | default "" -}}
+{{- with $.Page.Resources.GetMatch (.Get "name") -}}
+<img
+  class="{{ $classes }}"
+  {{- with $style }} style="{{ . | safeCSS }}"{{ end }}
+  src="{{ .RelPermalink }}"
+  alt="{{ $altText }}"
+  loading="lazy"
+  decoding="async">
+{{- else -}}
+<!-- shortcode svg: resource "{{ .Get "name" }}" not found -->
+{{- end -}}

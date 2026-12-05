@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="experiment-single page-grid">
+  <header class="post__header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description -}}
+    <p class="post__subtitle">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  <div class="post__content prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
