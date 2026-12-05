@@ -137,7 +137,7 @@
   }
 
   .theme-switch__input:checked + .theme-switch__label {
-    background: var(--accent-cyan);
+    background: var(--accent-cyan-vivid);
     color: #0a0b12;
   }
 
@@ -187,8 +187,8 @@
   }
 
   .caption-tag--magenta {
-    background: var(--accent-magenta-vivid);
-    color: #ffffff;
+    background: var(--accent-magenta);
+    color: light-dark(#ffffff, #0a0b12);
   }
 
   /* Buttons & Action Links */
@@ -201,7 +201,7 @@
     font-weight: 700;
     font-size: 0.95rem;
     text-decoration: none;
-    background: var(--accent-cyan);
+    background: var(--accent-cyan-vivid);
     color: #0a0b12;
     border: 2px solid #11131a;
     box-shadow: 3px 3px 0 #11131a;
@@ -567,8 +567,13 @@
     overflow: hidden;
   }
 
+  experiment-stage.experiment-stage--hero {
+    min-height: 424px;
+  }
+
   experiment-stage.experiment-stage--full {
     border: 0;
+    min-height: calc(max(70vh, 460px) + 44px);
   }
 
   experiment-stage.experiment-stage.is-fullscreen {
@@ -576,6 +581,7 @@
     border: 0;
     width: 100vw;
     height: 100vh;
+    min-height: 100vh;
   }
 
   .experiment-stage__toolbar {
@@ -584,6 +590,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
+    min-height: 44px;
     padding: var(--space-2) var(--space-3);
     background: var(--bg-surface);
     border-bottom: 2px solid var(--border-ink);
@@ -616,8 +623,7 @@
   }
 
   .experiment-stage--full .experiment-stage__canvas {
-    height: 70vh;
-    min-height: 460px;
+    height: max(70vh, 460px);
   }
 
   .experiment-stage.is-fullscreen .experiment-stage__canvas {
