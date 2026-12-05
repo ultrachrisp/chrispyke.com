@@ -21,7 +21,7 @@
   </header>
 
   {{- if or .Params.experiment_module .Params.experiment_url -}}
-  <section class="span-wide card" style="padding: var(--space-4);">
+  <section class="span-wide card" style="padding: 0; overflow: hidden;">
     {{ partial "experiment-stage.html" (dict
       "page" .
       "module" .Params.experiment_module

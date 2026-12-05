@@ -250,8 +250,14 @@
   }
 
   .hero-stage {
+    display: flex;
+    flex-direction: column;
     padding: var(--space-4);
     overflow: hidden;
+  }
+
+  .hero-stage experiment-stage.experiment-stage {
+    flex: 1 1 auto;
   }
 
   .hero-stage__header {
@@ -561,6 +567,10 @@
     overflow: hidden;
   }
 
+  experiment-stage.experiment-stage--full {
+    border: 0;
+  }
+
   experiment-stage.experiment-stage.is-fullscreen {
     background: var(--bg-canvas);
     border: 0;
@@ -599,17 +609,24 @@
 
   .experiment-stage__canvas {
     position: relative;
+    display: grid;
     width: 100%;
-    min-height: 360px;
+    height: 380px;
     flex: 1 1 auto;
   }
 
   .experiment-stage--full .experiment-stage__canvas {
-    min-height: 68vh;
+    height: 70vh;
+    min-height: 460px;
   }
 
   .experiment-stage.is-fullscreen .experiment-stage__canvas {
     min-height: 0;
+    height: 100%;
+  }
+
+  .experiment-stage__canvas > * {
+    width: 100%;
     height: 100%;
   }
 

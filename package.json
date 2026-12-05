@@ -14,7 +14,6 @@
     "check:html": "html-validate \"public/**/*.html\"",
     "check:links": "node scripts/check-links.mjs",
     "test:e2e": "playwright test",
-    "check:lighthouse": "lhci autorun",
     "validate": "npm run check:types && npm run check:html && npm run check:links && npm run test:e2e"
   },
   "repository": {
@@ -25,11 +24,9 @@
     "@ultrachrisp/spinning-svgs": "npm:@jsr/ultrachrisp__spinning-svgs@^0.1.11"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.10.2",
-    "@lhci/cli": "^0.14.0",
-    "@playwright/test": "^1.50.0",
-    "html-validate": "^8.24.0",
-    "playwright": "^1.50.0",
-    "typescript": "^5.7.3"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "html-validate": "^11.22.1",
+    "typescript": "^7.0.2"
   }
 }

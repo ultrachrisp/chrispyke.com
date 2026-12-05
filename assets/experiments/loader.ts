@@ -126,7 +126,7 @@ class ExperimentStageElement extends HTMLElement {
 
     const canvasHost = document.createElement("div");
     canvasHost.className = "experiment-stage__canvas";
-    canvasHost.hidden = true;
+    canvasHost.hidden = this.dataset.load !== "visible";
     this.mountEl = canvasHost;
 
     if (this.dataset.load !== "visible") {
@@ -179,6 +179,9 @@ class ExperimentStageElement extends HTMLElement {
       if (fallback) fallback.hidden = true;
       this.mountEl.hidden = false;
       this.mountEl.innerHTML = "";
+
+      // Wait one animation frame so CSS layout & getBoundingClientRect() are settled
+      await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
 
       const ctx: ExperimentContext = {
         get theme() {

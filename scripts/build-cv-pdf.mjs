@@ -71,7 +71,7 @@ async function main() {
     throw new Error("Expected /cv/index.html to be generated in draft build.");
   }
 
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("@playwright/test");
   const { server, url } = await startStaticServer(cacheDir);
   const browser = await chromium.launch();
 

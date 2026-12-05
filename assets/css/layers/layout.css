@@ -38,7 +38,7 @@
   .home-hero {
     display: grid;
     gap: var(--space-5);
-    align-items: start;
+    align-items: stretch;
   }
 
   @media (min-width: 960px) {
