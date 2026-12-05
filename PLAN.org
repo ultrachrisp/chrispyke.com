@@ -237,20 +237,20 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
 - [X] *5.4 Wire one-switch "Ready to Job Hunt" publish toggle*
   - Document and wire the publish workflow: setting =#+DRAFT: false= in =content/cv/index.org= automatically activates =/cv/= in the top navigation, renders the single-column web CV, and includes Light/Dark PDF download buttons.
 
-** TODO Phase 6: Validation, Playwright Testing, Lighthouse & CI/CD [0/5]
-- [ ] *6.1 Add static validation scripts (=package.json=)*
+** DONE Phase 6: Validation, Playwright Testing, Lighthouse & CI/CD [5/5]
+- [X] *6.1 Add static validation scripts (=package.json=)*
   - =check:types=: =tsc --noEmit= across =assets/background/= and =assets/experiments/=.
   - =check:html=: =html-validate "public/**/*.html"= enforcing valid semantic HTML5, heading order, and image =alt= attributes.
   - =check:links=: =lychee= (or Playwright link spider) verifying zero broken internal links, assets, or legacy redirects.
-- [ ] *6.2 Build dual-mode Playwright E2E + Accessibility test suite (=tests/*=)*
+- [X] *6.2 Build dual-mode Playwright E2E + Accessibility test suite (=tests/*=)*
   - *Project 1 (=no-js=, =javaScriptEnabled: false=)*: Asserts =Home=, =/posts/=, Org blog articles, =/experiments/=, =/about/=, =404=, CSS =:has()= theme toggle, and static experiment posters all render with zero errors and zero layout shift.
   - *Project 2 (=js-enhanced=, =javaScriptEnabled: true=)*: Asserts =<experiment-stage>= runtime =import()= mounts =spinning-svgs=, theme toggle persists in =localStorage=, background =rAF= respects =prefers-reduced-motion=, and =@axe-core/playwright= passes *zero WCAG 2.1 AA violations* in both Light and Dark modes.
   - *Project 3 (=cv-privacy=)*: Asserts =npm run build:cv= generates valid Light & Dark PDFs in =dist-cv/= while =npm run build= emits *nothing* under =public/cv/=.
-- [ ] *6.3 Configure Lighthouse CI (=lighthouserc.json=) & =static/_headers=*
+- [X] *6.3 Configure Lighthouse CI (=lighthouserc.json=) & =static/_headers=*
   - Configure =@lhci/cli= against =/=, =/posts/=, a media-rich post (=/posts/sweet-love-gateway/=), =/experiments/=, and =/experiments/spinning-svgs/=.
   - Enforce budgets: =Performance >= 0.95=, =Accessibility >= 0.98=, =Best Practices >= 0.95=, =SEO >= 0.95=, =CLS == 0=.
   - Harden =static/_headers= with Content-Security-Policy (allowing =self= + optional =https://esm.sh= / JSR runtime imports on =/experiments/*=), =Strict-Transport-Security=, =X-Content-Type-Options: nosniff=, immutable cache headers for fingerprinted =/js/*=, =/css/*=, =/fonts/*=, and =X-Robots-Tag: noindex= on =*.pages.dev=.
-- [ ] *6.4 Create GitHub Actions CI/CD workflow (=.github/workflows/ci-deploy.yml=)*
+- [X] *6.4 Create GitHub Actions CI/CD workflow (=.github/workflows/ci-deploy.yml=)*
   - Trigger on Pull Requests and pushes to =main= / =develop=.
   - Pipeline stages:
     1. Install Node + Hugo Extended (pinned version) + Playwright Chromium.
@@ -259,7 +259,7 @@ Built with native CSS =color-scheme: light dark= and =light-dark()= so OS prefer
     4. =npm run test:e2e= (No-JS + JS + Axe + CV privacy assertion).
     5. =npm run check:lighthouse=.
     6. Deploy =public/= to Cloudflare Pages via =cloudflare/wrangler-action= (*Preview* deployment on PRs/branches; *Production* deployment only on =main= after all checks pass).
-- [ ] *6.5 Update =README.org= with developer & authoring workflows*
+- [X] *6.5 Update =README.org= with developer & authoring workflows*
   - Document local commands (=npm start=, =npm run build=, =npm run build:cv=, =npm test=), how to write new Org posts & runtime experiments, how to tune background presets, and required GitHub Secrets (=CLOUDFLARE_API_TOKEN=, =CLOUDFLARE_ACCOUNT_ID=) to switch Cloudflare Pages from un-gated auto-builds to CI-gated deploys.
 
 * Verification Checklist Before Merge to =main=

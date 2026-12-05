@@ -1,0 +1,103 @@
+name: CI & Deploy to Cloudflare Pages
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  build-validate-test:
+    name: Build, Validate, Test & Lighthouse
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.123.7
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build production static site
+        run: npm run build
+
+      - name: Build private CV PDFs (Light + Dark)
+        run: npm run build:cv
+
+      - name: Upload private CV PDFs as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chris-pyke-cv-pdfs
+          path: dist-cv/*.pdf
+          retention-days: 14
+
+      - name: TypeScript type check
+        run: npm run check:types
+
+      - name: HTML5 semantic validation
+        run: npm run check:html
+
+      - name: Internal link & asset check
+        run: npm run check:links
+
+      - name: Playwright E2E (No-JS + JS + Axe WCAG AA + CV Privacy)
+        run: npm run test:e2e
+
+      - name: Lighthouse CI budgets
+        run: npm run check:lighthouse
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - name: Upload built site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-site
+          path: public/
+          retention-days: 1
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: build-validate-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: public-site
+          path: public/
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=chrispyke-com --branch=main

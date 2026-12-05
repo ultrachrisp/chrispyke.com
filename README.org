@@ -1,4 +1,50 @@
-#+TITLE: Source files for my blog
+#+TITLE: chrispyke.com — Space Cowboy Coding
+#+AUTHOR: Chris Pyke
 
-Static site built using [[https://gohugo.io/][Hugo]]. The other tools come and go as I have different layout needs. 
+Static blog and interactive coding experiment showcase built with [[https://gohugo.io/][Hugo Extended]], semantic HTML5, native CSS =@layer= architecture (zero PostCSS), and progressively loaded runtime ES modules.
 
+* Local Development
+
+#+BEGIN_SRC bash
+npm install
+npx playwright install chromium   # Required for PDF export & E2E tests
+npm start                         # Hugo dev server with drafts enabled
+#+END_SRC
+
+* Scripts
+
+| Command                    | Purpose                                                                     |
+|----------------------------+-----------------------------------------------------------------------------|
+| =npm start=                | Run Hugo live dev server (=hugo server -w -D=)                              |
+| =npm run build=            | Production minified static build into =public/= (excludes private =/cv/=)   |
+| =npm run build:cv=         | Export private Light & Dark single-column A4 CV PDFs into =dist-cv/=        |
+| =npm run build:cv:publish= | Export CV PDFs and copy them to =static/cv/= when ready to publish          |
+| =npm run check:types=      | TypeScript type-check across background, experiments, and tests             |
+| =npm run check:html=       | Semantic HTML5 validation across =public/**/*.html=                         |
+| =npm run check:links=      | Verify zero broken internal links or assets in =public/=                    |
+| =npm run test:e2e=         | Dual Playwright suite (=no-js= + =js-enhanced= + Axe WCAG AA + CV privacy)  |
+| =npm run check:lighthouse= | Run Lighthouse CI budgets (=Perf >= 95=, =A11y >= 98=, =CLS <= 0.01=)       |
+| =npm run validate=         | Run all static checks + Playwright E2E suite                                |
+
+* Authoring Workflows
+
+** New Blog Post
+Create a bundle under =content/posts/<slug>/index.org=. All blog posts render with *zero required JavaScript* and support ={{< img >}}= (auto-WebP =<picture>=), ={{< svg >}}=, ={{< break >}}=, ={{< dot >}}=, and ={{< experiment >}}= shortcodes.
+
+** New Coding Experiment
+1. Scaffold a bundle: =hugo new experiments/<slug>/index.org=
+2. Add a static fallback poster (=poster.svg= or =poster.webp=) in the bundle.
+3. Either create =assets/experiments/<slug>/index.ts= exporting =mount(container, ctx) => cleanupFn= (=#+EXPERIMENT_MODULE: <slug>=) or point to an external ESM URL (=#+EXPERIMENT_URL: https://esm.sh/jsr/...=).
+4. Set =#+EXPERIMENT_LOAD: visible= (auto-load on scroll) or =click= (click-to-launch for heavy WebGL/Three.js scenes).
+
+** Tuning Background Animations
+Everything for the PCB circuitry background lives in =assets/background/=. See [[file:assets/background/README.org][assets/background/README.org]] for preset knobs and how to add custom effects.
+
+** Publishing the CV
+=content/cv/index.org= is kept private via =#+DRAFT: true=. To publish when job hunting:
+1. Flip =#+DRAFT: false= in =content/cv/index.org=.
+2. Run =npm run build:cv:publish= to place both Light & Dark PDFs in =static/cv/=.
+3. =CV= automatically appears in the primary navigation with web view + PDF download buttons.
+
+* CI/CD & Cloudflare Pages
+=.github/workflows/ci-deploy.yml= builds, validates, runs No-JS/JS/Axe Playwright tests, enforces Lighthouse CI budgets, uploads private CV PDFs as a GitHub Actions artifact, and deploys =public/= to Cloudflare Pages on =main=. Configure =CLOUDFLARE_API_TOKEN= and =CLOUDFLARE_ACCOUNT_ID= in GitHub repository secrets.
