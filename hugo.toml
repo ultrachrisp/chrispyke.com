@@ -1,8 +1,11 @@
 baseURL = "https://chrispyke.com/"
-languageCode = "en"
+locale = "en"
 title = "Space Cowboy Coding"
 enableRobotsTXT = true
 summaryLength = 40
+
+[security]
+  allowContent = ["! ^text/html$", ".*"]
 
 [build]
   noJSConfigInAssets = true
