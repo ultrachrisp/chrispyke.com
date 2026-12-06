@@ -1,0 +1,19 @@
+{
+  "extends": ["html-validate:recommended"],
+  "elements": [
+    "html5",
+    {
+      "experiment-stage": {
+        "flow": true,
+        "permittedContent": ["@flow"]
+      }
+    }
+  ],
+  "rules": {
+    "doctype-style": ["error", { "style": "lowercase" }],
+    "no-inline-style": "off",
+    "no-raw-characters": "off",
+    "prefer-native-element": "off",
+    "unique-landmark": "warn"
+  }
+}

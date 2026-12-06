@@ -22,7 +22,7 @@ Ephemeropolis was my first burn. I got involved with the AfrikaBurn website buil
 
 *** Prototyping
     {{< img name="prototype.jpg" classes="left corners" alt="Initial prototypes of the 'Sweet love gateway'" >}}
-    This is one of those skills that matures like a fine wine. When I was younger, brute force and enthusiasm would carry me through most projects. With time, I realised that I was making similar mistakes at similar stages of a project. Worse, avoidable mistakes were made because all stakeholders were not consulted. The process of finding and fixing issues doesn't go away, it's 'when' you fix them that prototyping can help with.{{<break>}}{{<break>}} Prototyping for pioneering projects was always a given. As a scout (aka young hot-shot who builds first and explains later, dealing with and fixing issues as they arise), prototyping was what the scout master told you to do. This resulted in a small version of the real version, which was great for photo opportunities (small version in foreground, big version in background). We did attempt to measure and prototype to scale, but the true value of prototyping was lost to us.{{<break>}}{{<break>}} As I have mentioned in a [[https://chrispyke.com/post/almighty-prototype/][previous post]], prototypes are my sandbox. It's a space where I can play and make mistakes before they result in serious consequences. 
+    This is one of those skills that matures like a fine wine. When I was younger, brute force and enthusiasm would carry me through most projects. With time, I realised that I was making similar mistakes at similar stages of a project. Worse, avoidable mistakes were made because all stakeholders were not consulted. The process of finding and fixing issues doesn't go away, it's 'when' you fix them that prototyping can help with.{{<break>}}{{<break>}} Prototyping for pioneering projects was always a given. As a scout (aka young hot-shot who builds first and explains later, dealing with and fixing issues as they arise), prototyping was what the scout master told you to do. This resulted in a small version of the real version, which was great for photo opportunities (small version in foreground, big version in background). We did attempt to measure and prototype to scale, but the true value of prototyping was lost to us.{{<break>}}{{<break>}} As I have mentioned in a [[/posts/almighty-prototype/][previous post]], prototypes are my sandbox. It's a space where I can play and make mistakes before they result in serious consequences. 
 
 *** Iteration
     We set about trying different approaches. The first prototype was concerned with the basic shape.
@@ -87,4 +87,6 @@ Ephemeropolis was my first burn. I got involved with the AfrikaBurn website buil
 
     /Thank you AfrikaBurn, for everything you are!/
 
+    #+BEGIN_EXPORT html
     {{< youtube L8V3rp6gvO8 >}}
+    #+END_EXPORT

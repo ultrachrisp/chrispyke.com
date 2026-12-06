@@ -27,7 +27,9 @@ As technology progresses, so the world gets smaller. Virtual reality (VR) is all
 
    Below is an interesting thought experiment on some of the potential dangers of an always on AR world.
    
-    {{< youtube YJg02ivYzSs >}}
+   #+BEGIN_EXPORT html
+   {{< youtube YJg02ivYzSs >}}
+   #+END_EXPORT
     
 ** The Effects
    I have been lucky enough to watch a number of people experience VR for the first time. If you look closely, you can watch someone progress through the stages of a first time experience. 
@@ -38,7 +40,9 @@ As technology progresses, so the world gets smaller. Virtual reality (VR) is all
 
    First time experiences leave lasting impressions. People repeat an activity attempting to recreate the feelings they experienced that first time.  The number of people I observed having a first time experience in VR is an indication of the medium's power. And VR can provide first time experiences via the content, not just through the medium that the content is served. This is quite significant for content creators.
 
-   {{< youtube ByLuRCrsNlg >}}
+   #+BEGIN_EXPORT html
+  {{< youtube ByLuRCrsNlg >}}
+  #+END_EXPORT
 
 ** So What?
    Even if we have access to this incredible technology, why should we care?
@@ -86,7 +90,7 @@ VR has the ability to expose you to something that is very close to the real-dea
 
    This partially explains why adoption of AR & VR has been slow. AR & VR are great marketing opportunities but our toolbox is full of existing and dependable 2D tools. We are still searching for problems that are better solved in 3D. And finding problems that are inherently 3D in nature is trickier than expected.
 
-**  A Failed Utopia Revisited
+** A Failed Utopia Revisited
    {{< img name="roc_meatSpace.jpg" classes="right corners" alt="More humble in the real world" >}}
    Late in 2017, a cunning plan was conceptualised and pitched. Those involved did not think much of its chance of success, but they persevered. What took shape by mid 2018 was a VR capability across Cape Town, Johannesburg & Pretoria, South Africa. From this spark, and through the a ton of further hard work and dedication from [[https://za.linkedin.com/in/koos-de-beer-21425b8][Koos]], the [[http://vri.up.ac.za/][VRI Lab]] was born and is still going strong today. Unfortunately, not so for the Cape Town or Johannesburg teams.
 

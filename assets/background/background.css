@@ -1,0 +1,155 @@
+@layer background {
+  .site-bg {
+    --bg-pointer-x: 50vw;
+    --bg-pointer-y: 35vh;
+    --bg-pointer-energy: 0;
+    --bg-parallax-x: 0px;
+    --bg-parallax-y: 0px;
+    --bg-scroll-progress: 0;
+    --bg-scroll-energy: 0;
+
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+  }
+
+  .site-bg__svg {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    opacity: 0.45;
+    transform: translate3d(var(--bg-parallax-x), var(--bg-parallax-y), 0);
+    will-change: transform;
+  }
+
+  @media (min-width: 900px) {
+    .site-bg__svg {
+      opacity: 0.92;
+    }
+  }
+
+  /* Subtle cursor-reactive neon field (illuminated only when JS drives --bg-pointer-energy) */
+  .site-bg__spotlight {
+    position: absolute;
+    inset: 0;
+    opacity: calc(var(--bg-pointer-energy) * 0.55);
+    background:
+      radial-gradient(
+        420px circle at var(--bg-pointer-x) var(--bg-pointer-y),
+        color-mix(in srgb, var(--accent-cyan-vivid) 22%, transparent) 0%,
+        color-mix(in srgb, var(--accent-magenta-vivid) 10%, transparent) 42%,
+        transparent 72%
+      );
+    transition: opacity 280ms ease-out;
+  }
+
+  /* Scroll-reactive edge rail energy (desktop margins) */
+  .site-bg__rail {
+    display: none;
+  }
+
+  @media (min-width: 1100px) {
+    .site-bg__rail {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      opacity: calc(0.18 + var(--bg-scroll-energy) * 0.55);
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--accent-cyan-vivid) calc(var(--bg-scroll-progress) * 100%),
+        var(--accent-magenta-vivid) calc(var(--bg-scroll-progress) * 100% + 12%),
+        transparent 100%
+      );
+    }
+
+    .site-bg__rail--left { left: 10px; }
+    .site-bg__rail--right { right: 10px; }
+  }
+
+  /* Signal traces: pure CSS data-packet flow */
+  .signal-trace {
+    stroke-dasharray: 9 91;
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  .signal-trace--cyan { stroke: var(--accent-cyan-vivid); }
+  .signal-trace--magenta { stroke: var(--accent-magenta-vivid); }
+  .signal-trace--volt { stroke: var(--accent-volt); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .signal-trace {
+      opacity: calc(0.45 + var(--bg-scroll-energy) * 0.45);
+      animation: bg-signal-flow 9s linear infinite;
+    }
+
+    .signal-trace:nth-of-type(2) {
+      animation-duration: 11.5s;
+      animation-delay: -3s;
+    }
+
+    .signal-trace:nth-of-type(3) {
+      animation-duration: 8.5s;
+      animation-delay: -5.5s;
+    }
+
+    .signal-trace:nth-of-type(4) {
+      animation-duration: 13s;
+      animation-delay: -1.8s;
+    }
+
+    .signal-trace:nth-of-type(5) {
+      animation-duration: 15s;
+      animation-delay: -7s;
+    }
+
+    .signal-trace:nth-of-type(6) {
+      animation-duration: 12s;
+      animation-delay: -9.5s;
+    }
+
+    .bg-via--pulse {
+      animation: bg-via-breathe 5.5s ease-in-out infinite alternate;
+    }
+
+    .bg-via--pulse:nth-of-type(even) {
+      animation-delay: -2.7s;
+    }
+  }
+
+  .site-bg.is-paused .signal-trace,
+  .site-bg.is-paused .bg-via--pulse {
+    animation-play-state: paused;
+  }
+
+  @keyframes bg-signal-flow {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bg-via-breathe {
+    0% {
+      stroke: var(--trace-idle);
+    }
+    100% {
+      stroke: var(--accent-cyan-vivid);
+    }
+  }
+
+  @media print {
+    .site-bg {
+      display: none !important;
+    }
+  }
+}

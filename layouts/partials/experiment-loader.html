@@ -1,0 +1,17 @@
+{{- with resources.Get "experiments/loader.ts" -}}
+  {{- $opts := dict
+    "format" "esm"
+    "minify" hugo.IsProduction
+    "sourceMap" (cond hugo.IsProduction "" "external")
+    "targetPath" "js/experiment-loader.js"
+  -}}
+  {{- with . | js.Build $opts -}}
+    {{- if hugo.IsProduction -}}
+      {{- with . | fingerprint -}}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+      {{- end -}}
+    {{- else -}}
+<script type="module" src="{{ .RelPermalink }}"></script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

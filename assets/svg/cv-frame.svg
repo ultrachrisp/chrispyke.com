@@ -1,0 +1,49 @@
+<svg class="cv-frame-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="cv-dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.15" fill="var(--cv-halftone)"/>
+    </pattern>
+    <radialGradient id="cv-mask-tr" cx="100%" cy="0%" r="36%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cv-mask-bl" cx="0%" cy="100%" r="32%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="cv-m-tr"><rect width="794" height="1123" fill="url(#cv-mask-tr)"/></mask>
+    <mask id="cv-m-bl"><rect width="794" height="1123" fill="url(#cv-mask-bl)"/></mask>
+  </defs>
+
+  <!-- Subtle corner Ben-Day halftones -->
+  <rect width="794" height="1123" fill="url(#cv-dots)" mask="url(#cv-m-tr)"/>
+  <rect width="794" height="1123" fill="url(#cv-dots)" mask="url(#cv-m-bl)"/>
+
+  <!-- Perimeter PCB circuit trace rails -->
+  <g fill="none" stroke="var(--cv-trace)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 18 52 V 18 H 240 L 260 38 H 340"/>
+    <path d="M 18 96 V 320 L 30 332 V 560"/>
+    <path d="M 776 18 H 620 L 600 38 H 520"/>
+    <path d="M 776 58 V 410 L 764 422 V 760"/>
+    <path d="M 18 1070 V 1105 H 220 L 242 1083 H 330"/>
+    <path d="M 776 1060 V 1105 H 550 L 528 1083 H 440"/>
+  </g>
+
+  <!-- Subtle neon accent corner brackets -->
+  <g fill="none" stroke-width="2.2" stroke-linecap="square">
+    <path stroke="var(--cv-cyan)" d="M 18 46 V 18 H 58"/>
+    <path stroke="var(--cv-magenta)" d="M 736 18 H 776 V 52"/>
+    <path stroke="var(--cv-magenta)" d="M 18 1074 V 1105 H 58"/>
+    <path stroke="var(--cv-cyan)" d="M 736 1105 H 776 V 1070"/>
+  </g>
+
+  <!-- PCB terminal vias -->
+  <g fill="var(--cv-bg)" stroke-width="1.6">
+    <circle cx="340" cy="38" r="3.5" stroke="var(--cv-cyan)"/>
+    <circle cx="520" cy="38" r="3.5" stroke="var(--cv-magenta)"/>
+    <circle cx="30" cy="560" r="3.5" stroke="var(--cv-cyan)"/>
+    <circle cx="764" cy="760" r="3.5" stroke="var(--cv-magenta)"/>
+    <circle cx="330" cy="1083" r="3.5" stroke="var(--cv-magenta)"/>
+    <circle cx="440" cy="1083" r="3.5" stroke="var(--cv-cyan)"/>
+  </g>
+</svg>

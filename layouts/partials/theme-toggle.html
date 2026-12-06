@@ -1,0 +1,21 @@
+<fieldset class="theme-switch" aria-label="Color theme">
+  <legend class="sr-only">Color theme</legend>
+
+  <input class="theme-switch__input sr-only" type="radio" name="theme" id="theme-auto" value="auto" checked>
+  <label class="theme-switch__label" for="theme-auto" title="Match system theme">
+    {{ partial "icon.html" (dict "name" "auto") }}
+    <span class="sr-only">System theme</span>
+  </label>
+
+  <input class="theme-switch__input sr-only" type="radio" name="theme" id="theme-light" value="light">
+  <label class="theme-switch__label" for="theme-light" title="Light mode (Comic Print)">
+    {{ partial "icon.html" (dict "name" "sun") }}
+    <span class="sr-only">Light theme</span>
+  </label>
+
+  <input class="theme-switch__input sr-only" type="radio" name="theme" id="theme-dark" value="dark">
+  <label class="theme-switch__label" for="theme-dark" title="Dark mode (Night City)">
+    {{ partial "icon.html" (dict "name" "moon") }}
+    <span class="sr-only">Dark theme</span>
+  </label>
+</fieldset>

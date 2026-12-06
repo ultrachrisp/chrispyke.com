@@ -1,18 +1,30 @@
-{{ partial "head.html" . }} {{ partial "navigation.html" . }}
-<main>
-    <section class="posts-summary">
-      {{ range .Pages }}
-      <div class="card card-grid">
-        <h2>
-          <a href="{{ .Permalink }}">{{ .Title }}</a>
-        </h2>
-        <time datetime="{{ .Date }}">{{ .Date.Format "2006-01-02" }}</time>
-        <p>{{ .Summary }}</p>
-        {{ if .Truncated }}
-        <a href="{{ .RelPermalink }}" class="readMore">Read more</a>
-        {{ end }}
-      </div>
-      {{ end }}
-    </section>
-</main>
-{{ partial "footer.html" . }}
+{{ define "main" }}
+<section class="archive page-grid">
+  <header class="archive__header">
+    <div>
+      <span class="caption-tag">ARCHIVE // {{ .Section | upper }}</span>
+    </div>
+    <h1 class="chromatic-title">{{ .Title }}</h1>
+    {{- with .Content -}}
+    <div class="archive__intro">{{ . }}</div>
+    {{- end -}}
+  </header>
+
+  <div class="posts-summary">
+    {{- range .Pages -}}
+    <article class="post-card card card--interactive halftone-corner">
+      <header class="post-card__header">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- if not .Date.IsZero -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{- end -}}
+      </header>
+      {{- with .Summary -}}
+      <div class="post-card__summary">{{ . }}</div>
+      {{- end -}}
+      <a href="{{ .RelPermalink }}" class="read-more">Read post &rarr;</a>
+    </article>
+    {{- end -}}
+  </div>
+</section>
+{{ end }}

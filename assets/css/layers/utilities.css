@@ -1,0 +1,102 @@
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+  }
+
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 200;
+    padding: 0.6rem 1rem;
+    background: var(--accent-volt);
+    color: var(--text-on-volt);
+    border: 2px solid #11131a;
+    box-shadow: 3px 3px 0 #11131a;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Spider-Verse Ben-Day Halftone Corner Texture (Desktop enhancement) */
+  @media (min-width: 768px) {
+    .halftone-corner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, var(--halftone-dot) 1.3px, transparent 1.4px);
+      background-size: 8px 8px;
+      mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 45%);
+      -webkit-mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 45%);
+    }
+  }
+
+  /* Restrained Chromatic Display Title */
+  .chromatic-title {
+    text-shadow:
+      -2px 0 color-mix(in srgb, var(--accent-cyan-vivid) 55%, transparent),
+      2px 0 color-mix(in srgb, var(--accent-magenta-vivid) 50%, transparent);
+  }
+
+  /* Cyberpunk 45-degree Chamfered Corner Accent */
+  .chamfer {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+  }
+
+  /* Evolved PCB via dot separator (used by {{< dot >}} shortcode) */
+  .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-cyan);
+    background: var(--bg-surface);
+    margin: 0 0.45em 0.1em;
+    vertical-align: middle;
+  }
+
+  /* Progressive Enhancement Visibility */
+  @media (scripting: enabled) {
+    .backupImage,
+    .no-js-badge {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .playMore {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

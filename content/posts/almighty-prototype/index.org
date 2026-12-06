@@ -2,6 +2,7 @@
 #+TITLE: The Almighty Prototype
 #+DRAFT: false
 #+TYPE: post
+#+ALIASES[]: /post/almighty-prototype/
 #+DESCRIPTION: My experience with prototyping including hi and lo fidelity prototypes, tools and why I consider prototying essential
 
 {{< svg name="prototype.svg" style="width:130px;" classes="right" alt="Prototype graphic" >}}

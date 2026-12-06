@@ -1,6 +1,17 @@
-{{ partial "head.html" . }} {{ partial "navigation.html" . }}
-<section class="page-not-found">
-  <h2 id="404-page-not-found">404: Page not found</h2>
-  <p>You hit the edge of space here,<br> time to fly back.</p>
+{{ define "main" }}
+<section class="page-not-found page-grid">
+  <div class="page-not-found__panel card halftone-corner">
+    <div>
+      <span class="caption-tag caption-tag--magenta">ANOMALY DETECTED // EARTH-404</span>
+    </div>
+    <p class="glitch-code" aria-hidden="true">404</p>
+    <h1 id="page-not-found">Wrong Dimension, Space Cowboy</h1>
+    <p>This coordinate glitched out of the multiverse. Jump back to a stable timeline:</p>
+    <div class="hero-intro__actions" style="justify-content: center; margin-top: var(--space-5);">
+      <a class="btn" href="{{ "/" | relURL }}">&larr; Home</a>
+      <a class="btn btn--ghost" href="{{ "posts/" | relURL }}">Blog Posts</a>
+      <a class="btn btn--ghost" href="{{ "experiments/" | relURL }}">Experiments</a>
+    </div>
+  </div>
 </section>
-{{ partial "footer.html" . }}
+{{ end }}

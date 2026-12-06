@@ -1,0 +1,324 @@
+/* Single-column CV styling (Web + Full-Bleed A4 PDF Paged CSS) */
+:root {
+  --cv-bg: var(--bg-canvas);
+  --cv-surface: var(--bg-surface);
+  --cv-ink: var(--text-primary);
+  --cv-muted: var(--text-muted);
+  --cv-border: var(--border-ink);
+  --cv-cyan: var(--accent-cyan);
+  --cv-magenta: var(--accent-magenta);
+  --cv-volt: var(--accent-volt);
+  --cv-trace: var(--trace-idle);
+  --cv-halftone: var(--halftone-dot);
+}
+
+.cv-sheet {
+  position: relative;
+  background: var(--cv-surface);
+  border: 2px solid var(--cv-border);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.cv-print-layout {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.cv-print-layout td {
+  padding: 0;
+  border: 0;
+}
+
+.cv-print-chrome {
+  display: none;
+}
+
+.cv-page-frame {
+  display: none;
+}
+
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 2px solid var(--cv-border);
+}
+
+.cv-header__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.cv-header__identity .brand-logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.cv-header__name {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.05;
+}
+
+.cv-header__subtitle {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--cv-cyan);
+  font-weight: 600;
+}
+
+.cv-header__contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--cv-muted);
+  text-align: right;
+}
+
+.cv-header__contact a {
+  color: var(--cv-ink);
+  text-decoration: none;
+}
+
+.cv-header__contact a:hover {
+  color: var(--cv-magenta);
+}
+
+.cv-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* Single-column semantic CV hierarchy */
+.cv-body h2 {
+  display: inline-block;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+  padding: 0.2rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--cv-volt);
+  color: #11131a;
+  border: 2px solid #11131a;
+  box-shadow: 3px 3px 0 var(--cv-cyan);
+  break-after: avoid;
+}
+
+.cv-body > :first-child h2,
+.cv-body h2:first-child {
+  margin-top: 0;
+}
+
+.cv-body h3 {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--cv-ink);
+  border-left: 3px solid var(--cv-cyan);
+  padding-left: var(--space-3);
+  break-after: avoid;
+}
+
+.cv-body h3 + p,
+.cv-body .outline-text-3 > p:first-child {
+  margin-bottom: var(--space-2);
+  padding-left: calc(var(--space-3) + 3px);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--cv-muted);
+  break-after: avoid;
+}
+
+.cv-body ul {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  padding-left: 1.35rem;
+  list-style: none;
+}
+
+.cv-body ul li {
+  position: relative;
+  margin-bottom: 0.35rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.cv-body ul li::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cv-cyan);
+  background: var(--cv-surface);
+}
+
+/* Avoid splitting individual roles, but allow top-level sections to flow across pages */
+.cv-body .outline-3 {
+  break-inside: avoid;
+}
+
+/* Full-Bleed Edge-to-Edge A4 PDF Export */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--cv-bg) !important;
+    color: var(--cv-ink) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .site-header,
+  .site-footer,
+  .site-bg,
+  .skip-link,
+  .cv-downloads {
+    display: none !important;
+  }
+
+  .site-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .page-grid {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Full-bleed repeating background color + PCB/halftone frame on every A4 page */
+  .cv-page-frame {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    width: 210mm;
+    height: 297mm;
+    background: var(--cv-bg);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .cv-frame-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .cv-sheet {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Repeating top & bottom page margins inside full-bleed sheet */
+  .cv-print-chrome {
+    display: table-header-group;
+  }
+
+  tfoot.cv-print-chrome {
+    display: table-footer-group;
+  }
+
+  .cv-print-spacer {
+    height: 13mm;
+  }
+
+  .cv-print-cell {
+    padding-inline: 15mm !important;
+  }
+
+  .cv-header {
+    padding-bottom: 8pt;
+    margin-bottom: 10pt;
+  }
+
+  .cv-header__identity .brand-logo {
+    width: 38pt;
+    height: 38pt;
+  }
+
+  .cv-header__name {
+    font-size: 20pt;
+  }
+
+  .cv-header__subtitle {
+    font-size: 9pt;
+  }
+
+  .cv-header__contact {
+    font-size: 8pt;
+  }
+
+  .cv-body h2 {
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+    font-size: 8.5pt;
+    padding: 2pt 6pt;
+    box-shadow: 2pt 2pt 0 var(--cv-cyan);
+    break-after: avoid;
+  }
+
+  .cv-body h3 {
+    margin-top: 8pt;
+    margin-bottom: 2pt;
+    font-size: 10.5pt;
+  }
+
+  .cv-body h3 + p,
+  .cv-body .outline-text-3 > p:first-child {
+    margin-bottom: 4pt;
+    font-size: 8pt;
+  }
+
+  .cv-body ul {
+    margin-bottom: 6pt;
+  }
+
+  .cv-body ul li {
+    font-size: 9pt;
+    line-height: 1.42;
+    margin-bottom: 2.5pt;
+  }
+
+  a {
+    color: var(--cv-cyan) !important;
+    text-decoration: none !important;
+  }
+}

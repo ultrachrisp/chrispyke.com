@@ -10,7 +10,7 @@ My interest grew from a side conversation I over-heard. After that, every taste 
 # more
 
 ** The discussion
-Of course there is debate, we are spoiled for choice. There are three classic schools: imperative, procedural & functional. They all have their strengths. I have used imperative more than procedural. So when tasked with converting your general approach and thoughts regarding programming, a lot depends on the context. Concession make sense as stated by in [[Https:https://medium.com/@bfil/just-enough-functional-programming-a0c4fd09c8f7][Just enough functional programming]]. You then also get the other view in [[https://www.vincit.fi/en/blog/empty-promises-and-other-heresy/][Empty promises and heresy]]. 
+Of course there is debate, we are spoiled for choice. There are three classic schools: imperative, procedural & functional. They all have their strengths. I have used imperative more than procedural. So when tasked with converting your general approach and thoughts regarding programming, a lot depends on the context. Concession make sense as stated by in [[https://medium.com/@bfil/just-enough-functional-programming-a0c4fd09c8f7][Just enough functional programming]]. You then also get the other view in [[https://www.vincit.fi/en/blog/empty-promises-and-other-heresy/][Empty promises and heresy]]. 
 
 Being fully emerged in a functional environment enables deeper insights but needs to be part of your daily life. At the time, I had yet to integrate a fully functional approach into my daily tasks.
 

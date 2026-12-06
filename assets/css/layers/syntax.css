@@ -1,0 +1,88 @@
+@layer syntax {
+  /* Hugo Chroma Zero-JS Syntax Highlighting (Cyberpunk Neon Palette) */
+  .highlight {
+    margin-block: var(--space-5);
+  }
+
+  .chroma {
+    background-color: var(--bg-code);
+    color: #e6edf7;
+  }
+
+  /* Comments */
+  .chroma .c,
+  .chroma .ch,
+  .chroma .cm,
+  .chroma .c1,
+  .chroma .cs,
+  .chroma .cp,
+  .chroma .cpf {
+    color: #8492b4;
+    font-style: italic;
+  }
+
+  /* Keywords */
+  .chroma .k,
+  .chroma .kc,
+  .chroma .kd,
+  .chroma .kn,
+  .chroma .kp,
+  .chroma .kr,
+  .chroma .kt {
+    color: #ff4fa3;
+    font-weight: 600;
+  }
+
+  /* Names / Functions / Classes */
+  .chroma .na,
+  .chroma .nc,
+  .chroma .nf,
+  .chroma .fm {
+    color: #00f0ff;
+  }
+
+  .chroma .nb,
+  .chroma .nt {
+    color: #c084fc;
+  }
+
+  /* Strings */
+  .chroma .s,
+  .chroma .sa,
+  .chroma .sb,
+  .chroma .sc,
+  .chroma .dl,
+  .chroma .sd,
+  .chroma .s2,
+  .chroma .se,
+  .chroma .sh,
+  .chroma .si,
+  .chroma .sx,
+  .chroma .sr,
+  .chroma .s1,
+  .chroma .ss {
+    color: #ffe66d;
+  }
+
+  /* Numbers */
+  .chroma .m,
+  .chroma .mb,
+  .chroma .mf,
+  .chroma .mh,
+  .chroma .mi,
+  .chroma .il,
+  .chroma .mo {
+    color: #7bf1a8;
+  }
+
+  /* Operators & Punctuation */
+  .chroma .o,
+  .chroma .ow {
+    color: #ff79c6;
+  }
+
+  /* Diff / Generic */
+  .chroma .gd { color: #ff6b81; }
+  .chroma .gi { color: #7bf1a8; }
+  .chroma .err { color: #ff6b81; text-decoration: underline wavy; }
+}

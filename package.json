@@ -1,27 +1,36 @@
 {
   "name": "chrispyke.com",
-  "version": "1.2.0",
-  "description": "Personal blog",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal blog and interactive coding experiment showcase",
   "author": "Chris Pyke",
   "license": "MIT",
-  "main": "public/index.html",
+  "engines": {
+    "node": ">=22.16.0"
+  },
   "scripts": {
     "start": "hugo server -w -D",
-    "config": "hugo server -b 'http://bos.net/'",
-    "build": "hugo --minify --cleanDestinationDir"
+    "build": "hugo --minify --cleanDestinationDir",
+    "build:cv": "node scripts/build-cv-pdf.mjs",
+    "build:cv:publish": "node scripts/build-cv-pdf.mjs --publish",
+    "check:types": "tsc --noEmit",
+    "check:html": "html-validate \"public/**/*.html\"",
+    "check:links": "node scripts/check-links.mjs",
+    "test:e2e": "playwright test",
+    "validate": "npm run check:types && npm run check:html && npm run check:links && npm run test:e2e"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/ultrachrisp/chrispyke.com.git"
   },
-  "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "cssnano": "^7.0.6",
-    "postcss-cli": "^11.0.0",
-    "postcss-mixins": "^11.0.3",
-    "postcss-normalize": "^13.0.1"
-  },
   "dependencies": {
     "@ultrachrisp/spinning-svgs": "npm:@jsr/ultrachrisp__spinning-svgs@^0.1.11"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.0.0",
+    "html-validate": "^11.25.0",
+    "typescript": "^7.0.2"
   }
 }
