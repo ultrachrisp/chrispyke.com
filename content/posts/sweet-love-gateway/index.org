@@ -87,4 +87,6 @@ Ephemeropolis was my first burn. I got involved with the AfrikaBurn website buil
 
     /Thank you AfrikaBurn, for everything you are!/
 
+    #+BEGIN_EXPORT html
     {{< youtube L8V3rp6gvO8 >}}
+    #+END_EXPORT

@@ -27,7 +27,9 @@ As technology progresses, so the world gets smaller. Virtual reality (VR) is all
 
    Below is an interesting thought experiment on some of the potential dangers of an always on AR world.
    
-    {{< youtube YJg02ivYzSs >}}
+   #+BEGIN_EXPORT html
+   {{< youtube YJg02ivYzSs >}}
+   #+END_EXPORT
     
 ** The Effects
    I have been lucky enough to watch a number of people experience VR for the first time. If you look closely, you can watch someone progress through the stages of a first time experience. 
@@ -38,7 +40,9 @@ As technology progresses, so the world gets smaller. Virtual reality (VR) is all
 
    First time experiences leave lasting impressions. People repeat an activity attempting to recreate the feelings they experienced that first time.  The number of people I observed having a first time experience in VR is an indication of the medium's power. And VR can provide first time experiences via the content, not just through the medium that the content is served. This is quite significant for content creators.
 
-   {{< youtube ByLuRCrsNlg >}}
+   #+BEGIN_EXPORT html
+  {{< youtube ByLuRCrsNlg >}}
+  #+END_EXPORT
 
 ** So What?
    Even if we have access to this incredible technology, why should we care?

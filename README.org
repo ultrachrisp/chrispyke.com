@@ -23,8 +23,8 @@ npm start                         # Hugo dev server with drafts enabled
 | =npm run check:html=       | Semantic HTML5 validation across =public/**/*.html=                         |
 | =npm run check:links=      | Verify zero broken internal links or assets in =public/=                    |
 | =npm run test:e2e=         | Dual Playwright suite (=no-js= + =js-enhanced= + Axe WCAG AA + CV privacy)  |
-| =npm run check:lighthouse= | Run Lighthouse CI budgets (=Perf >= 95=, =A11y >= 98=, =CLS <= 0.01=)       |
 | =npm run validate=         | Run all static checks + Playwright E2E suite                                |
+| =npx @lhci/cli autorun=    | Run Lighthouse CI budgets locally (=Perf >= 95=, =A11y >= 98=, =CLS <= 0.01=) |
 
 * Authoring Workflows
 

@@ -1,10 +1,13 @@
 {
   "name": "chrispyke.com",
   "version": "2.0.0",
+  "private": true,
   "description": "Personal blog and interactive coding experiment showcase",
   "author": "Chris Pyke",
   "license": "MIT",
-  "main": "public/index.html",
+  "engines": {
+    "node": ">=22.16.0"
+  },
   "scripts": {
     "start": "hugo server -w -D",
     "build": "hugo --minify --cleanDestinationDir",
@@ -26,8 +29,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^22.13.0",
-    "html-validate": "^11.22.1",
+    "@types/node": "^26.0.0",
+    "html-validate": "^11.25.0",
     "typescript": "^7.0.2"
   }
 }

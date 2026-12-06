@@ -2,15 +2,16 @@ baseURL = "https://chrispyke.com/"
 languageCode = "en"
 title = "Space Cowboy Coding"
 enableRobotsTXT = true
-disable404 = false
 summaryLength = 40
+
+[build]
+  noJSConfigInAssets = true
 
 [params]
   author = "Chris Pyke"
   description = "Blog and interactive coding experiments by Chris Pyke — Space Cowboy Coding."
   github = "https://github.com/ultrachrisp"
   email = "info@chrispyke.com"
-  showCV = false
 
 [outputs]
   home = ["HTML", "RSS"]
@@ -42,7 +43,13 @@ summaryLength = 40
     [markup.goldmark.renderer]
       unsafe = true
   [markup.highlight]
-    codeFences = true
     guessSyntax = true
     noClasses = false
     tabWidth = 2
+
+[minify]
+  [minify.tdewolff]
+    [minify.tdewolff.html]
+      keepDocumentTags = true
+      keepEndTags = true
+      keepQuotes = true
