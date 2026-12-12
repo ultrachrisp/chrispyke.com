@@ -1,0 +1,4 @@
+#+TITLE: Posts
+#+DESCRIPTION: Long-form notes on software craft, creative technology, prototyping, and building weird things.
+
+Notes on software craft, creative technology, prototyping, and hardware/web adventures.

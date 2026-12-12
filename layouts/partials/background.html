@@ -1,0 +1,8 @@
+<div class="site-bg" aria-hidden="true">
+  {{- with resources.Get "background/circuit-canvas.svg" -}}
+    {{ .Content | safeHTML }}
+  {{- end -}}
+  <div class="site-bg__spotlight"></div>
+  <div class="site-bg__rail site-bg__rail--left"></div>
+  <div class="site-bg__rail site-bg__rail--right"></div>
+</div>

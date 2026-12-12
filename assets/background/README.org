@@ -1,0 +1,29 @@
+#+TITLE: Modular Background Animation Subsystem
+#+AUTHOR: Chris Pyke
+
+All background visuals, CSS no-JS animations, and JS interactive effects live in this directory (=assets/background/=) so you can tweak, swap, or extend them in one place.
+
+* Architecture
+
+| File                       | Responsibility                                                                        |
+|----------------------------+---------------------------------------------------------------------------------------|
+| =circuit-canvas.svg=       | Multi-layer PCB trace, terminal via, signal-packet, and Ben-Day halftone SVG          |
+| =background.css=           | Pure CSS =@keyframes= signal pulses (active with JS disabled) & CSS custom-prop hooks |
+| =presets.ts=               | Single source of tunable parameters (damping, parallax, scroll decay, feature flags)  |
+| =effects/pointer-field.ts= | Desktop cursor glow & smoothed SVG depth parallax                                     |
+| =effects/scroll-pulse.ts=  | Scroll-velocity neon surge on desktop margin rails                                    |
+| =index.ts=                 | Progressive bootstrap + =prefers-reduced-motion=, =document.hidden=, & experiment pause guards |
+
+* Progressive Enhancement Behaviour
+
+- *JS Disabled*: =circuit-canvas.svg= renders inline and =background.css= animates =.signal-trace= paths (=pathLength="100"=) via pure CSS =stroke-dashoffset= keyframes.
+- *JS Enabled*: =index.ts= attaches =pointer-field.ts= and =scroll-pulse.ts=, driving CSS custom properties (=--bg-pointer-x=, =--bg-pointer-y=, =--bg-pointer-energy=, =--bg-parallax-x=, =--bg-parallax-y=, =--bg-scroll-progress=, =--bg-scroll-energy=) inside an idle-pausing =requestAnimationFrame= loop (0% CPU when mouse and scroll are idle).
+- *Accessibility & Performance*:
+  - Automatically halts all CSS and JS animations when =prefers-reduced-motion: reduce= is active.
+  - Skips pointer tracking on coarse-pointer (touch) devices.
+  - Automatically pauses when the tab is hidden or when an experiment dispatches =window.dispatchEvent(new CustomEvent("experiment:active", { detail: { active: true } }))=.
+
+* Tuning or Adding a New Effect
+
+1. Adjust constants in =presets.ts= (for example, increase =parallaxMaxPx= or toggle =enablePointerField=).
+2. To add a new effect, create =effects/my-effect.ts= implementing =BackgroundEffect= (={ tick(): boolean; destroy(): void }=), write to CSS custom properties on =.site-bg=, and register it in =index.ts=.

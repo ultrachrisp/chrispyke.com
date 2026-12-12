@@ -1,0 +1,4 @@
+#+TITLE: Experiments
+#+DESCRIPTION: Interactive coding experiments, generative sketches, and creative tech playgrounds.
+
+Interactive coding experiments, generative visuals, and creative-coding sandboxes. Every write-up works without JavaScript; interactive canvases load progressively when scripting is enabled.

@@ -3,7 +3,7 @@
 #+DRAFT: true
 #+TYPE: post
 
-* The original post, when the journey started
+** The original post, when the journey started
 
 Lorem ipsum dolor sit amet, pro erroribus inciderint ei, legimus propriae vix id. Nostrum propriae antiopam ad duo, probo veritus ex has, illud fugit tacimates ei eam. Quem fugit sensibus nec ex, deleniti vulputate eu duo. Mea at lorem regione, ne quo alii tale torquatos, liber eirmod commune an sit.
 

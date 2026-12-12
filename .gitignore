@@ -1,6 +1,12 @@
-.DS_store
-*Zone.Identifier  
+.DS_Store
+*Zone.Identifier
+.hugo_build.lock
 
-node_modules
-public
-resources
+node_modules/
+public/
+resources/
+.cache/
+dist-cv/
+playwright-report/
+test-results/
+.lighthouseci/

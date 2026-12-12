@@ -1,0 +1,37 @@
+{{- $module := .module -}}
+{{- $moduleUrl := .url -}}
+{{- $load := .load | default "click" -}}
+{{- $title := .title | default "Interactive Coding Experiment" -}}
+{{- $variant := .variant | default "default" -}}
+
+{{- if and (not $moduleUrl) $module -}}
+  {{- $entryPath := printf "experiments/%s/index.ts" $module -}}
+  {{- with resources.Get $entryPath -}}
+    {{- $opts := dict
+      "format" "esm"
+      "minify" hugo.IsProduction
+      "sourceMap" (cond hugo.IsProduction "" "external")
+      "targetPath" (printf "js/experiments/%s.js" $module)
+    -}}
+    {{- with . | js.Build $opts -}}
+      {{- if hugo.IsProduction -}}
+        {{- $built := . | fingerprint -}}
+        {{- $moduleUrl = $built.RelPermalink -}}
+      {{- else -}}
+        {{- $moduleUrl = .RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<experiment-stage
+  class="experiment-stage experiment-stage--{{ $variant }}"
+  {{- with $moduleUrl }} data-module-url="{{ . }}"{{ end }}
+  data-load="{{ $load }}"
+  data-title="{{ $title }}"
+  role="region"
+  aria-label="{{ $title }}">
+  <div class="experiment-stage__fallback">
+    <span class="caption-tag caption-tag--magenta no-js-badge">JavaScript required for interactive lab</span>
+  </div>
+</experiment-stage>

@@ -1,6 +1,6 @@
 #+DATE: 2017-06-19T07:37:40+02:00
 #+TITLE: The Joys of Craft
-#+DRAFT: false
+#+DRAFT: true
 #+TYPE: post
 #+DESCRIPTION: Short post on why it is great to control your blogging environment
 

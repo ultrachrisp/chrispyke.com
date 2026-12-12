@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Spinning SVGs static preview">
+  <defs>
+    <pattern id="poster-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#00f0ff" fill-opacity="0.18"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0a0b12"/>
+  <rect width="800" height="450" fill="url(#poster-dots)"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <g transform="translate(210 155) rotate(-18)">
+      <path stroke="#00f0ff" d="M-28 -36 A46 46 0 0 1 38 -24"/>
+      <path stroke="#00f0ff" d="M38 -24 A46 46 0 0 1 44 26"/>
+      <circle cx="44" cy="26" r="8" fill="#0a0b12" stroke="#00f0ff"/>
+      <path stroke="#00f0ff" d="M28 36 A46 46 0 0 1 -38 24"/>
+      <path stroke="#00f0ff" d="M-38 24 A46 46 0 0 1 -44 -26"/>
+      <circle cx="-44" cy="-26" r="8" fill="#0a0b12" stroke="#00f0ff"/>
+    </g>
+    <g transform="translate(400 225) scale(1.35) rotate(24)">
+      <path stroke="#ff2a85" d="M-28 -36 A46 46 0 0 1 38 -24"/>
+      <path stroke="#ff2a85" d="M38 -24 A46 46 0 0 1 44 26"/>
+      <circle cx="44" cy="26" r="8" fill="#0a0b12" stroke="#ff2a85"/>
+      <path stroke="#ff2a85" d="M28 36 A46 46 0 0 1 -38 24"/>
+      <path stroke="#ff2a85" d="M-38 24 A46 46 0 0 1 -44 -26"/>
+      <circle cx="-44" cy="-26" r="8" fill="#0a0b12" stroke="#ff2a85"/>
+    </g>
+    <g transform="translate(590 165) rotate(68)">
+      <path stroke="#ffe600" d="M-28 -36 A46 46 0 0 1 38 -24"/>
+      <path stroke="#ffe600" d="M38 -24 A46 46 0 0 1 44 26"/>
+      <circle cx="44" cy="26" r="8" fill="#0a0b12" stroke="#ffe600"/>
+      <path stroke="#ffe600" d="M28 36 A46 46 0 0 1 -38 24"/>
+      <path stroke="#ffe600" d="M-38 24 A46 46 0 0 1 -44 -26"/>
+      <circle cx="-44" cy="-26" r="8" fill="#0a0b12" stroke="#ffe600"/>
+    </g>
+    <g transform="translate(275 330) scale(0.85) rotate(42)">
+      <path stroke="#b366ff" d="M-28 -36 A46 46 0 0 1 38 -24"/>
+      <path stroke="#b366ff" d="M38 -24 A46 46 0 0 1 44 26"/>
+      <circle cx="44" cy="26" r="8" fill="#0a0b12" stroke="#b366ff"/>
+      <path stroke="#b366ff" d="M28 36 A46 46 0 0 1 -38 24"/>
+      <path stroke="#b366ff" d="M-38 24 A46 46 0 0 1 -44 -26"/>
+      <circle cx="-44" cy="-26" r="8" fill="#0a0b12" stroke="#b366ff"/>
+    </g>
+    <g transform="translate(545 320) scale(0.95) rotate(-52)">
+      <path stroke="#00f0ff" d="M-28 -36 A46 46 0 0 1 38 -24"/>
+      <path stroke="#00f0ff" d="M38 -24 A46 46 0 0 1 44 26"/>
+      <circle cx="44" cy="26" r="8" fill="#0a0b12" stroke="#00f0ff"/>
+      <path stroke="#00f0ff" d="M28 36 A46 46 0 0 1 -38 24"/>
+      <path stroke="#00f0ff" d="M-38 24 A46 46 0 0 1 -44 -26"/>
+      <circle cx="-44" cy="-26" r="8" fill="#0a0b12" stroke="#00f0ff"/>
+    </g>
+  </g>
+</svg>
