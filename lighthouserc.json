@@ -7,8 +7,7 @@
         "http://localhost/posts/index.html",
         "http://localhost/posts/sweet-love-gateway/index.html",
         "http://localhost/experiments/index.html",
-        "http://localhost/experiments/spinning-svgs/index.html",
-        "http://localhost/about/index.html"
+        "http://localhost/experiments/spinning-svgs/index.html"
       ],
       "numberOfRuns": 1
     },

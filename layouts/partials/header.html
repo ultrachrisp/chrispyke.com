@@ -12,6 +12,7 @@
         <ul class="site-nav__list">
           {{- $currentPage := . -}}
           {{- range site.Menus.main -}}
+            {{- if or .Page (not .PageRef) -}}
             {{- $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) -}}
             <li class="site-nav__item">
               <a class="site-nav__link{{ if $isActive }} is-active{{ end }}"
@@ -20,6 +21,7 @@
                 {{ .Name }}
               </a>
             </li>
+            {{- end -}}
           {{- end -}}
           {{- with site.GetPage "/cv" -}}
             {{- $isCV := eq $currentPage.RelPermalink .RelPermalink -}}

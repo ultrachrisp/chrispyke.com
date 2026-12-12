@@ -3,7 +3,6 @@
 #+DRAFT: false
 #+TYPE: post
 
-{{< img name="void.png" classes="right corners" style="width:180px" alt="Image of a void" >}}
 I woke up this morning with a hole in my very center. I felt it immediately, something in me was gone! Something core, replaced by a cold space. A dark void in the shape of a missing piece.{{<break>}}{{<break>}} It's worse than losing a tooth. I would impulsively explore the space to confirm what I already knew. Whatever was there before wasn't there anymore. I prodded the void, yearning for a familiar comfort that wasn't there. I couldn't stop myself. This core piece, this central part of me, was gone. And I had no idea where it was? In its place an unfeeling void.
 
 ** Day 3

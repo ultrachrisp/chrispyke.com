@@ -28,7 +28,7 @@ test.describe("Progressive JS Enhancements & Accessibility", () => {
   for (const scheme of ["light", "dark"] as const) {
     test(`WCAG 2.1 AA accessibility check (${scheme} mode)`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
-      for (const route of ["/", "/posts/", "/posts/sweet-love-gateway/", "/experiments/", "/about/"]) {
+      for (const route of ["/", "/posts/", "/posts/sweet-love-gateway/", "/experiments/"]) {
         await page.goto(route);
         await page.evaluate((theme) => {
           document.documentElement.dataset.theme = theme;

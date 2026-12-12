@@ -39,7 +39,9 @@
       <div class="hero-intro__actions">
         <a class="btn" href="{{ "experiments/" | relURL }}">Enter the Lab &rarr;</a>
         <a class="btn btn--ghost" href="{{ "posts/" | relURL }}">Read the Blog</a>
-        <a class="btn btn--ghost" href="{{ "about/" | relURL }}">About Me</a>
+        {{- with site.GetPage "/about" -}}
+        <a class="btn btn--ghost" href="{{ .RelPermalink }}">About Me</a>
+        {{- end -}}
       </div>
     </div>
   </div>

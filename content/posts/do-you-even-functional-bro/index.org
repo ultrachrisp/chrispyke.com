@@ -1,6 +1,6 @@
 #+DATE: 2017-09-09T15:45:43+02:00
 #+TITLE: Do you even functional bro?
-#+DRAFT: false
+#+DRAFT: true
 #+TYPE: post
 #+DESCRIPTION: A discussion of how I discovered functional programming principles and how it improved my development processes
 

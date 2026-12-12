@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start": "hugo server -w -D",
+    "start:publish": "hugo server -w",
     "build": "hugo --minify --cleanDestinationDir",
     "build:cv": "node scripts/build-cv-pdf.mjs",
     "build:cv:publish": "node scripts/build-cv-pdf.mjs --publish",
