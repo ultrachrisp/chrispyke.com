@@ -2,6 +2,8 @@
   .site-bg {
     --bg-pointer-x: 50vw;
     --bg-pointer-y: 35vh;
+    --bg-trail-x: 50vw;
+    --bg-trail-y: 35vh;
     --bg-pointer-energy: 0;
     --bg-parallax-x: 0px;
     --bg-parallax-y: 0px;
@@ -32,19 +34,27 @@
     }
   }
 
-  /* Subtle cursor-reactive neon field (illuminated only when JS drives --bg-pointer-energy) */
+  /* Subtle cursor-reactive neon field (expands & trails on move, shrinks & fades on idle) */
   .site-bg__spotlight {
+    --halo-radius: calc(120px + var(--bg-pointer-energy) * 300px);
+    --trail-radius: calc(90px + var(--bg-pointer-energy) * 230px);
+
     position: absolute;
     inset: 0;
     opacity: calc(var(--bg-pointer-energy) * 0.55);
     background:
       radial-gradient(
-        420px circle at var(--bg-pointer-x) var(--bg-pointer-y),
+        var(--halo-radius) circle at var(--bg-pointer-x) var(--bg-pointer-y),
         color-mix(in srgb, var(--accent-cyan-vivid) 22%, transparent) 0%,
         color-mix(in srgb, var(--accent-magenta-vivid) 10%, transparent) 42%,
         transparent 72%
+      ),
+      radial-gradient(
+        var(--trail-radius) circle at var(--bg-trail-x) var(--bg-trail-y),
+        color-mix(in srgb, var(--accent-magenta-vivid) 14%, transparent) 0%,
+        color-mix(in srgb, var(--accent-cyan-vivid) 8%, transparent) 45%,
+        transparent 74%
       );
-    transition: opacity 280ms ease-out;
   }
 
   /* Scroll-reactive edge rail energy (desktop margins) */

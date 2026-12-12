@@ -14,6 +14,7 @@ summaryLength = 40
   author = "Chris Pyke"
   description = "Blog and interactive coding experiments by Chris Pyke — Space Cowboy Coding."
   github = "https://github.com/ultrachrisp"
+  linkedin = "https://www.linkedin.com/in/ultrachrisp/"
   email = "info@chrispyke.com"
 
 [outputs]

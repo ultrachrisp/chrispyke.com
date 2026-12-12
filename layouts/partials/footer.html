@@ -12,6 +12,14 @@
         </a>
       </li>
       {{- end -}}
+      {{- with site.Params.linkedin -}}
+      <li>
+        <a href="{{ . }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          {{ partial "icon.html" (dict "name" "linkedin") }}
+          <span class="sr-only">LinkedIn</span>
+        </a>
+      </li>
+      {{- end -}}
       {{- with site.Params.email -}}
       <li>
         <a href="mailto:{{ . }}" aria-label="Email {{ site.Params.author }}">
