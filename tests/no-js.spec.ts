@@ -29,7 +29,7 @@ test.describe("Zero-JS Baseline (javaScriptEnabled: false)", () => {
   test("experiment pages show no-JS notice badge and full write-up", async ({ page }) => {
     await page.goto("/experiments/spinning-svgs/");
     await expect(page.locator("experiment-stage .no-js-badge")).toBeVisible();
-    await expect(page.locator(".prose")).toContainText("offscreen sprite canvas");
+    await expect(page.locator(".prose")).toContainText("off-screen sprite canvas");
   });
 
   test("CSS-only theme switcher toggles color-scheme without JavaScript", async ({ page }) => {
