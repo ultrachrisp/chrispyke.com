@@ -19,6 +19,7 @@ function resolveTheme(): ThemeMode {
 
 class ExperimentStageElement extends HTMLElement {
   private observer: IntersectionObserver | null = null;
+  private idleHandle: number | null = null;
   private cleanup: ExperimentCleanup | null = null;
   private mountEl: HTMLElement | null = null;
   private statusEl: HTMLElement | null = null;
@@ -70,7 +71,7 @@ class ExperimentStageElement extends HTMLElement {
           if (entries.some((entry) => entry.isIntersecting)) {
             this.observer?.disconnect();
             this.observer = null;
-            void this.loadAndMount();
+            this.scheduleIdleLoad();
           }
         },
         { rootMargin: "160px" },
@@ -82,11 +83,40 @@ class ExperimentStageElement extends HTMLElement {
   disconnectedCallback(): void {
     this.observer?.disconnect();
     this.observer = null;
+    this.cancelIdleLoad();
     window.removeEventListener("theme:change", this.handleThemeUpdate);
     this.darkQuery.removeEventListener("change", this.handleThemeUpdate);
     document.removeEventListener("fullscreenchange", this.handleFullscreenChange);
     this.teardownExperiment();
     this.themeListeners.clear();
+  }
+
+  private scheduleIdleLoad(): void {
+    this.cancelIdleLoad();
+    if (typeof window.requestIdleCallback === "function") {
+      this.idleHandle = window.requestIdleCallback(
+        () => {
+          this.idleHandle = null;
+          void this.loadAndMount();
+        },
+        { timeout: 400 },
+      );
+    } else {
+      this.idleHandle = window.setTimeout(() => {
+        this.idleHandle = null;
+        void this.loadAndMount();
+      }, 150);
+    }
+  }
+
+  private cancelIdleLoad(): void {
+    if (this.idleHandle === null) return;
+    if (typeof window.cancelIdleCallback === "function") {
+      window.cancelIdleCallback(this.idleHandle);
+    } else {
+      window.clearTimeout(this.idleHandle);
+    }
+    this.idleHandle = null;
   }
 
   private setupChrome(): void {
