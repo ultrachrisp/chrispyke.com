@@ -47,4 +47,4 @@ Everything for the PCB circuitry background lives in =assets/background/=. See [
 3. =CV= automatically appears in the primary navigation with web view + PDF download buttons.
 
 * CI/CD & Cloudflare Pages
-=.github/workflows/ci-deploy.yml= builds, validates, runs No-JS/JS/Axe Playwright tests, enforces Lighthouse CI budgets, uploads private CV PDFs as a GitHub Actions artifact, and deploys =public/= to Cloudflare Pages on =main=. Configure =CLOUDFLARE_API_TOKEN= and =CLOUDFLARE_ACCOUNT_ID= in GitHub repository secrets.
+=.github/workflows/ci.yml= builds, validates (TypeScript, HTML5, internal links), runs No-JS/JS/Axe Playwright tests, and enforces Lighthouse CI budgets on pull requests and pushes to =main= / =develop=. Private CV PDFs can optionally be built and uploaded as an artifact via manual =workflow_dispatch= (=build_cv: true=). Production deployments are handled automatically by Cloudflare Pages Git integration.
