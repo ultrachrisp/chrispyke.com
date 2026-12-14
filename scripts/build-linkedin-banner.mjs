@@ -9,9 +9,9 @@
  *   - dist-linkedin/linkedin-header-light.png
  */
 import fs from "node:fs";
-import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { startStaticServer } from "./static-server.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -19,13 +19,6 @@ const outDir = path.join(rootDir, "dist-linkedin");
 
 const WIDTH = 1584;
 const HEIGHT = 396;
-
-const MIME_TYPES = {
-  ".woff2": "font/woff2",
-  ".svg": "image/svg+xml",
-  ".css": "text/css; charset=utf-8",
-  ".html": "text/html; charset=utf-8",
-};
 
 function buildHtml(theme) {
   return `<!DOCTYPE html>
@@ -345,37 +338,19 @@ function buildHtml(theme) {
 </html>`;
 }
 
-function startFontServer(staticDir) {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      const reqPath = (req.url || "/").split("?")[0];
-      if (reqPath === "/dark" || reqPath === "/light") {
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-        res.end(buildHtml(reqPath.slice(1)));
-        return;
-      }
-      const filePath = path.join(staticDir, decodeURIComponent(reqPath));
-      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-        res.writeHead(404);
-        res.end("Not found");
-        return;
-      }
-      const ext = path.extname(filePath);
-      res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
-      fs.createReadStream(filePath).pipe(res);
-    });
-
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      resolve({ server, url: `http://127.0.0.1:${address.port}` });
-    });
-  });
-}
-
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const { chromium } = await import("@playwright/test");
-  const { server, url } = await startFontServer(path.join(rootDir, "static"));
+  const { server, url } = await startStaticServer(path.join(rootDir, "static"), {
+    onRequest(reqPath, res) {
+      if (reqPath === "/dark" || reqPath === "/light") {
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        res.end(buildHtml(reqPath.slice(1)));
+        return true;
+      }
+      return false;
+    },
+  });
   const browser = await chromium.launch();
 
   try {

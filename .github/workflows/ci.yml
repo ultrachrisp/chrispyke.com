@@ -1,14 +1,23 @@
-name: CI & Deploy to Cloudflare Pages
+name: CI Verification
 
 on:
   pull_request:
     branches: [main, develop]
   push:
     branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      build_cv:
+        description: "Also build and upload private CV PDFs"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  deployments: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-validate-test:
@@ -43,9 +52,11 @@ jobs:
         run: npm run build
 
       - name: Build private CV PDFs (Light + Dark)
+        if: inputs.build_cv == true
         run: npm run build:cv
 
       - name: Upload private CV PDFs as workflow artifact
+        if: inputs.build_cv == true
         uses: actions/upload-artifact@v7
         with:
           name: chris-pyke-cv-pdfs
@@ -76,30 +87,3 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
-
-      - name: Upload built site artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: public-site
-          path: public/
-          retention-days: 1
-
-  deploy:
-    name: Deploy to Cloudflare Pages
-    needs: build-validate-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Download built site
-        uses: actions/download-artifact@v8
-        with:
-          name: public-site
-          path: public/
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=chrispyke-com --branch=main
